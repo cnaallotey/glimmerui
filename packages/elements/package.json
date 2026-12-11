@@ -1,6 +1,6 @@
 {
   "name": "@glimmerui/elements",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Glimmer UI WebGL effects as HTML tags, for any site",
   "license": "MIT",
   "repository": {
