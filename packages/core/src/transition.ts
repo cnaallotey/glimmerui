@@ -1,5 +1,6 @@
 import { Mesh, Program, Triangle } from "ogl";
 import { animate, motionValue } from "motion";
+import { recoverable } from "./recover";
 import { createMediaFallback, createMediaTexture, type MediaOptions, type MediaTexture } from "./media";
 import { playProgress, trackScroll } from "./scroll";
 import { coverChunk, gradientVertex, noiseChunk } from "./shaders";
@@ -182,6 +183,13 @@ interface Slide {
 }
 
 export function createImageTransition(
+  container: HTMLElement,
+  options: ImageTransitionOptions
+): ImageTransitionController {
+  return recoverable(options, (o) => buildImageTransition(container, o));
+}
+
+function buildImageTransition(
   container: HTMLElement,
   options: ImageTransitionOptions
 ): ImageTransitionController {

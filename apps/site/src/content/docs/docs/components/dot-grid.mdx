@@ -42,19 +42,28 @@ The dots draw on a transparent background, so set the element's own background w
     </DotGrid>
     ```
   </TabItem>
+  <TabItem label="HTML">
+    ```html
+    <script src="https://cdn.jsdelivr.net/npm/@glimmerui/elements@0.3"></script>
+
+    <gl-dot-grid color="#8f8bab" accent="#e0457b" style="background: #f1f3f7; height: 400px">
+      <h2>Sign up for the beta</h2>
+    </gl-dot-grid>
+    ```
+  </TabItem>
 </Tabs>
 
 ## Props
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `color` | `string` | `"#8f8bab"` | Dot color, as a hex value. |
-| `accent` | `string` | `"#e0457b"` | Color the dots take on near the pointer, as a hex value. |
+| `color` | `string` | `"#8f8bab"` | Dot color. |
+| `accent` | `string` | `"#e0457b"` | Color the dots take on near the pointer. |
 | `spacing` | `number` | `24` | Distance between dot centers, in CSS pixels. |
 | `size` | `number` | `1.5` | Dot radius, in CSS pixels. Dots near the pointer grow to about 3 times this. |
 | `radius` | `number` | `140` | How far the pointer's influence reaches, in CSS pixels. |
 
-The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/) and [Svelte](/docs/svelte/).
+Colors can be [any CSS color](/docs/guides/theming/), including a variable. The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/), [Svelte](/docs/svelte/) and [HTML](/docs/html/).
 
 ## Behavior
 

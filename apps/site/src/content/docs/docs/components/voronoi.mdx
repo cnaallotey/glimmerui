@@ -40,18 +40,27 @@ A stained-glass window of drifting cells, each tinted from your three colors and
     </Voronoi>
     ```
   </TabItem>
+  <TabItem label="HTML">
+    ```html
+    <script src="https://cdn.jsdelivr.net/npm/@glimmerui/elements@0.3"></script>
+
+    <gl-voronoi colors="#3b1d8f, #e0457b, #f9b44c" scale="6" style="height: 24rem">
+      <h1>Open studio</h1>
+    </gl-voronoi>
+    ```
+  </TabItem>
 </Tabs>
 
 ## Props
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `colors` | `[string, string, string]` | `["#3b1d8f", "#e0457b", "#f9b44c"]` | Three hex colors the cells are tinted from. |
-| `line` | `string` | `"#0e0d12"` | Color of the leading between cells, as a hex value. |
+| `colors` | `[string, string, string]` | `["#3b1d8f", "#e0457b", "#f9b44c"]` | Three colors the cells are tinted from. |
+| `line` | `string` | `"#0e0d12"` | Color of the leading between cells. |
 | `scale` | `number` | `6` | Roughly how many cells fit across the element's height. |
 | `speed` | `number` | `1` | How fast the cells drift. `0` holds them still. |
 
-The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/) and [Svelte](/docs/svelte/).
+Colors can be [any CSS color](/docs/guides/theming/), including a variable. The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/), [Svelte](/docs/svelte/) and [HTML](/docs/html/).
 
 ## Behavior
 

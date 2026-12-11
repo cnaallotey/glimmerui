@@ -34,6 +34,13 @@ Shows an image that looks normal at rest. On hover it glitches: horizontal bands
     <GlitchImage src="/album.jpg" alt="Album artwork for Static" class="h-96" />
     ```
   </TabItem>
+  <TabItem label="HTML">
+    ```html
+    <script src="https://cdn.jsdelivr.net/npm/@glimmerui/elements@0.3"></script>
+
+    <gl-glitch-image src="/album.jpg" alt="Album artwork for Static" style="height: 24rem"></gl-glitch-image>
+    ```
+  </TabItem>
 </Tabs>
 
 ## Props
@@ -46,7 +53,7 @@ Shows an image that looks normal at rest. On hover it glitches: horizontal bands
 | `video` | `boolean` | `false` | Set it when `src` is a video whose URL doesn't end in a video extension. See [Images and video](/docs/guides/images/#video). |
 | `paused` | `boolean` | `false` | Holds a video on its current frame. |
 
-The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/) and [Svelte](/docs/svelte/).
+The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/), [Svelte](/docs/svelte/) and [HTML](/docs/html/).
 
 ## Behavior
 

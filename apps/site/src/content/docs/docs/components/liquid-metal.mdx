@@ -40,6 +40,15 @@ Blobs of liquid chrome drift on slow looping paths, merging when they meet and p
     </LiquidMetal>
     ```
   </TabItem>
+  <TabItem label="HTML">
+    ```html
+    <script src="https://cdn.jsdelivr.net/npm/@glimmerui/elements@0.3"></script>
+
+    <gl-liquid-metal count="6" background="#0e0d12" style="height: 24rem">
+      <h1>Built to last</h1>
+    </gl-liquid-metal>
+    ```
+  </TabItem>
 </Tabs>
 
 ## Props
@@ -47,11 +56,11 @@ Blobs of liquid chrome drift on slow looping paths, merging when they meet and p
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | `count` | `number` | `6` | Number of blobs, from 1 to 12. |
-| `tint` | `string` | `"#ffffff"` | Color the chrome is tinted with, as a hex value. White gives plain chrome; try a pale gold or blue. |
-| `background` | `string` | `"#0e0d12"` | Color behind the blobs, as a hex value. |
+| `tint` | `string` | `"#ffffff"` | Color the chrome is tinted with. White gives plain chrome; try a pale gold or blue. |
+| `background` | `string` | `"#0e0d12"` | Color behind the blobs. |
 | `speed` | `number` | `1` | How fast the blobs drift. `0` holds them still. |
 
-The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/) and [Svelte](/docs/svelte/).
+Colors can be [any CSS color](/docs/guides/theming/), including a variable. The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/), [Svelte](/docs/svelte/) and [HTML](/docs/html/).
 
 ## Behavior
 

@@ -34,6 +34,13 @@ Draws an image the way a newspaper prints it: one dot per cell on a 45 degree gr
     <HalftoneImage src="/portrait.jpg" alt="Portrait of the founder" cell={6} class="h-96" />
     ```
   </TabItem>
+  <TabItem label="HTML">
+    ```html
+    <script src="https://cdn.jsdelivr.net/npm/@glimmerui/elements@0.3"></script>
+
+    <gl-halftone-image src="/portrait.jpg" alt="Portrait of the founder" cell="6" style="height: 24rem"></gl-halftone-image>
+    ```
+  </TabItem>
 </Tabs>
 
 ## Props
@@ -43,13 +50,13 @@ Draws an image the way a newspaper prints it: one dot per cell on a 45 degree gr
 | `src` | `string` | required | Image or video URL. Must be same origin or served with CORS headers. See [Images and video](/docs/guides/images/). |
 | `alt` | `string` | required | Describes the image for screen readers. |
 | `cell` | `number` | `8` | Distance between dot centers, in CSS pixels. Smaller cells keep more detail. |
-| `ink` | `string` | `"#0e0d12"` | Dot color, as a hex value. |
-| `paper` | `string` | `"#fafafa"` | Color behind the dots, as a hex value. |
+| `ink` | `string` | `"#0e0d12"` | Dot color. |
+| `paper` | `string` | `"#fafafa"` | Color behind the dots. |
 | `radius` | `number` | `140` | Radius of the full-color area around the pointer, in CSS pixels. |
 | `video` | `boolean` | `false` | Set it when `src` is a video whose URL doesn't end in a video extension. See [Images and video](/docs/guides/images/#video). |
 | `paused` | `boolean` | `false` | Holds a video on its current frame. |
 
-The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/) and [Svelte](/docs/svelte/).
+Colors can be [any CSS color](/docs/guides/theming/), including a variable. The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/), [Svelte](/docs/svelte/) and [HTML](/docs/html/).
 
 ## Behavior
 

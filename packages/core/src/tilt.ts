@@ -1,5 +1,6 @@
 import { Mesh, Program, Triangle } from "ogl";
 import { motionValue } from "motion";
+import { recoverable } from "./recover";
 import { createMediaFallback, createMediaTexture, type MediaOptions, type MediaTexture } from "./media";
 import { gradientVertex, tiltFragment } from "./shaders";
 import {
@@ -57,6 +58,15 @@ export function createTiltEffect<O extends TiltCardOptions>(
   options: O,
   fragment: string,
   extraUniforms: (options: O) => Record<string, unknown> = () => ({})
+): TiltEffectController<O> {
+  return recoverable(options, (o) => buildTiltEffect(container, o, fragment, extraUniforms));
+}
+
+function buildTiltEffect<O extends TiltCardOptions>(
+  container: HTMLElement,
+  options: O,
+  fragment: string,
+  extraUniforms: (options: O) => Record<string, unknown>
 ): TiltEffectController<O> {
   let maxTilt = options.maxTilt ?? 0.4;
 

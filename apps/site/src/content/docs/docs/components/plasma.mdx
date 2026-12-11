@@ -40,19 +40,28 @@ Strands of light that wander, flare and fade, each a hot core inside a wide glow
     </Plasma>
     ```
   </TabItem>
+  <TabItem label="HTML">
+    ```html
+    <script src="https://cdn.jsdelivr.net/npm/@glimmerui/elements@0.3"></script>
+
+    <gl-plasma background="#0a0812" style="height: 24rem">
+      <h1>High voltage</h1>
+    </gl-plasma>
+    ```
+  </TabItem>
 </Tabs>
 
 ## Props
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `colors` | `[string, string, string]` | `["#3b1d8f", "#e0457b", "#ffe9c9"]` | Three hex colors: the outer glow, the strands, and their hot core. |
-| `background` | `string` | `"#0a0812"` | Color behind the strands, as a hex value. |
+| `colors` | `[string, string, string]` | `["#3b1d8f", "#e0457b", "#ffe9c9"]` | Three colors: the outer glow, the strands, and their hot core. |
+| `background` | `string` | `"#0a0812"` | Color behind the strands. |
 | `scale` | `number` | `1` | How fine the strands are. Higher is busier. |
 | `intensity` | `number` | `1` | Brightness. |
 | `speed` | `number` | `1` | How fast the strands move. `0` holds them still. |
 
-The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/) and [Svelte](/docs/svelte/).
+Colors can be [any CSS color](/docs/guides/theming/), including a variable. The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/), [Svelte](/docs/svelte/) and [HTML](/docs/html/).
 
 ## Behavior
 

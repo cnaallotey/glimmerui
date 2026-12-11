@@ -1,9 +1,9 @@
-import { Color } from "ogl";
+import { cssColor } from "./color";
 import { createBackground, type BackgroundController } from "./background";
 import { noiseChunk } from "./shaders";
 
 export interface ShaderButtonOptions {
-  /** Three hex colors that flow through the button. */
+  /** Three CSS colors that flow through the button. */
   colors?: [string, string, string];
   /** Time multiplier. 1 is the default speed. */
   speed?: number;
@@ -52,9 +52,9 @@ export function createShaderButton(
       speed: o.speed ?? 1,
     }),
     uniforms: (r) => ({
-      uC1: new Color(r.colors[0]),
-      uC2: new Color(r.colors[1]),
-      uC3: new Color(r.colors[2]),
+      uC1: cssColor(r.colors[0]),
+      uC2: cssColor(r.colors[1]),
+      uC3: cssColor(r.colors[2]),
     }),
     fallback: (r) => `linear-gradient(120deg, ${r.colors[0]}, ${r.colors[1]}, ${r.colors[2]})`,
     // Hovering or focusing speeds the flow up.

@@ -1,11 +1,11 @@
-import { Color } from "ogl";
+import { cssColor } from "./color";
 import { createBackground, type BackgroundController } from "./background";
 import { noiseChunk } from "./shaders";
 
 export interface InkSmokeOptions {
-  /** Smoke color, as a hex value. */
+  /** Smoke color, as any CSS color. */
   color?: string;
-  /** Color behind the smoke, as a hex value. */
+  /** Color behind the smoke, as any CSS color. */
   background?: string;
   /** Time multiplier. 1 is the default speed. */
   speed?: number;
@@ -57,8 +57,8 @@ export function createInkSmoke(container: HTMLElement, options: InkSmokeOptions 
       speed: o.speed ?? 1,
     }),
     uniforms: (r) => ({
-      uColor: new Color(r.color),
-      uBg: new Color(r.background),
+      uColor: cssColor(r.color),
+      uBg: cssColor(r.background),
     }),
     fallback: (r) =>
       `radial-gradient(ellipse 30% 60% at 50% 100%, color-mix(in srgb, ${r.color} 35%, transparent), transparent), ${r.background}`,

@@ -1,0 +1,70 @@
+---
+title: Waves
+description: Layers of rolling waves that swell under the pointer.
+---
+
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+import { WavesDemo } from "@/components/demos/WavesDemo";
+
+Five layers of waves, like cut paper, rolling past each other. The nearer ones are bigger and faster, and the pointer lifts a swell. Good along the bottom of a hero or a footer.
+
+<WavesDemo client:visible />
+
+## Usage
+
+<Tabs syncKey="framework">
+  <TabItem label="React">
+    ```tsx
+    import { Waves } from "@glimmerui/react";
+
+    <Waves background="#f3ead8" className="h-96">
+      <h1>Come on in</h1>
+    </Waves>
+    ```
+  </TabItem>
+  <TabItem label="Vue">
+    ```vue
+    <Waves background="#f3ead8" class="h-96">
+      <h1>Come on in</h1>
+    </Waves>
+    ```
+  </TabItem>
+  <TabItem label="Svelte">
+    ```svelte
+    <script>
+      import { Waves } from "@glimmerui/svelte";
+    </script>
+
+    <Waves background="#f3ead8" class="h-96">
+      <h1>Come on in</h1>
+    </Waves>
+    ```
+  </TabItem>
+  <TabItem label="HTML">
+    ```html
+    <script src="https://cdn.jsdelivr.net/npm/@glimmerui/elements@0.3"></script>
+
+    <gl-waves background="#f3ead8" style="height: 24rem">
+      <h1>Come on in</h1>
+    </gl-waves>
+    ```
+  </TabItem>
+</Tabs>
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `colors` | `[string, string, string]` | `["#8fd3e8", "#2f7fb5", "#0b2a4a"]` | Three colors: the farthest wave, the middle, and the nearest. |
+| `background` | `string` | `"#f3ead8"` | Color above the waves. |
+| `height` | `number` | `0.62` | How far up the element the waves reach, from 0 to 1. |
+| `swell` | `number` | `1` | How tall the swell is. `0` is flat. |
+| `speed` | `number` | `1` | How fast the waves roll. `0` holds them still. |
+
+Colors can be [any CSS color](/docs/guides/theming/), including a variable. The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/), [Svelte](/docs/svelte/) and [HTML](/docs/html/).
+
+## Behavior
+
+- Waves keep their shape in CSS pixels, so a wider element shows more of them.
+- Without WebGL, the element gets a CSS gradient of the three colors, up to the same height.
+- The canvas is hidden from assistive technology. Children stay accessible.

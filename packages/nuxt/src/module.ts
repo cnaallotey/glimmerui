@@ -45,6 +45,11 @@ const components = [
   "LightRays",
   "Plasma",
   "BorderBeam",
+  "Clouds",
+  "Waves",
+  "Fireflies",
+  "PageCurl",
+  "DissolveText",
 ] as const;
 
 // Annotated so the published types reference @nuxt/schema by name.

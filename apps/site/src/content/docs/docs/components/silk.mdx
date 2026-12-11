@@ -40,18 +40,27 @@ A sheet of satin ripples in slow, soft folds, lit from the upper left so a sheen
     </Silk>
     ```
   </TabItem>
+  <TabItem label="HTML">
+    ```html
+    <script src="https://cdn.jsdelivr.net/npm/@glimmerui/elements@0.3"></script>
+
+    <gl-silk color="#3b1d8f" sheen="#f4f4f6" style="height: 24rem">
+      <h1>The evening collection</h1>
+    </gl-silk>
+    ```
+  </TabItem>
 </Tabs>
 
 ## Props
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `color` | `string` | `"#3b1d8f"` | Fabric color, as a hex value. Deep, saturated colors look most like satin. |
-| `sheen` | `string` | `"#f4f4f6"` | Color of the sheen along the folds, as a hex value. |
+| `color` | `string` | `"#3b1d8f"` | Fabric color. Deep, saturated colors look most like satin. |
+| `sheen` | `string` | `"#f4f4f6"` | Color of the sheen along the folds. |
 | `folds` | `number` | `1` | How many folds cross the surface. Lower is broader and calmer. |
 | `speed` | `number` | `1` | How fast the fabric moves. `0` holds it still. |
 
-The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/) and [Svelte](/docs/svelte/).
+Colors can be [any CSS color](/docs/guides/theming/), including a variable. The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/), [Svelte](/docs/svelte/) and [HTML](/docs/html/).
 
 ## Behavior
 

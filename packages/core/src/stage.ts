@@ -1,22 +1,27 @@
 import { Renderer } from "ogl";
 import { animate, cancelFrame, frame, type MotionValue } from "motion";
+import { watchColors } from "./color";
 
 let webglSupported: boolean | undefined;
 
-export function supportsWebGL(): boolean {
-  if (webglSupported === undefined) {
-    try {
-      const canvas = document.createElement("canvas");
-      const gl = (canvas.getContext("webgl2") || canvas.getContext("webgl")) as
-        | WebGLRenderingContext
-        | null;
-      webglSupported = !!gl;
-      // Release the probe right away so it does not hold one of the page's few context slots.
-      gl?.getExtension("WEBGL_lose_context")?.loseContext();
-    } catch {
-      webglSupported = false;
-    }
+/** Whether the browser can make a WebGL context right now. */
+function canCreateContext(): boolean {
+  try {
+    const canvas = document.createElement("canvas");
+    const gl = (canvas.getContext("webgl2") || canvas.getContext("webgl")) as
+      | WebGLRenderingContext
+      | null;
+    const usable = !!gl && !gl.isContextLost();
+    // Release the probe right away so it does not hold one of the page's few context slots.
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
+    return usable;
+  } catch {
+    return false;
   }
+}
+
+export function supportsWebGL(): boolean {
+  webglSupported ??= canCreateContext();
   return webglSupported;
 }
 
@@ -44,6 +49,7 @@ interface Shared {
 }
 
 interface Entry {
+  owner: Shared;
   canvas: HTMLCanvasElement;
   ctx: CanvasRenderingContext2D;
   devW: number;
@@ -88,6 +94,7 @@ function getShared(): Shared {
       width: 0,
       height: 0,
     };
+    watchForLoss(shared);
     begin = performance.now();
   }
   return shared;
@@ -98,6 +105,87 @@ function releaseShared() {
   if (entries.size > 0 || !shared) return;
   shared.gl.getExtension("WEBGL_lose_context")?.loseContext();
   shared = null;
+}
+
+/** How long to wait before checking whether a lost context can be replaced. */
+const RETRY_DELAYS = [1000, 2000, 4000, 8000, 16000, 30000];
+/** Losing the context this often within a minute means something keeps crashing it. */
+const MAX_LOSSES = 4;
+
+let lost = false;
+let losses: number[] = [];
+let retries = 0;
+let retryTimer: ReturnType<typeof setTimeout> | undefined;
+const resetListeners = new Set<() => void>();
+
+/** Whether the browser has dropped the shared context and effects are waiting for a new one. */
+export function isContextLost(): boolean {
+  return lost;
+}
+
+/**
+ * Calls back once a lost context can be replaced. Everything made with the old
+ * one is gone, so each effect has to be built again.
+ */
+export function onContextReset(listener: () => void): () => void {
+  resetListeners.add(listener);
+  return () => resetListeners.delete(listener);
+}
+
+/**
+ * Browsers drop WebGL contexts when the graphics driver resets, when a phone
+ * needs the memory of a tab in the background, or when a page has too many.
+ * Effects keep their last frame on screen until a new context can be made.
+ */
+function watchForLoss(s: Shared) {
+  s.canvas.addEventListener("webglcontextlost", (e) => {
+    // Released on purpose, or already replaced.
+    if (shared !== s) return;
+    // Without this the browser never offers the context back.
+    e.preventDefault();
+    shared = null;
+    lost = true;
+    cancelAnimationFrame(raf);
+    raf = 0;
+
+    const time = performance.now();
+    losses = [...losses.filter((t) => time - t < 60_000), time];
+    if (losses.length > MAX_LOSSES) {
+      console.warn("Glimmer UI: WebGL keeps crashing, so effects will stay still until the page reloads.");
+      return;
+    }
+    retries = 0;
+    s.canvas.addEventListener(
+      "webglcontextrestored",
+      () => {
+        // Effects start over on a new context, so this one isn't needed.
+        s.gl.getExtension("WEBGL_lose_context")?.loseContext();
+        tryRecover();
+      },
+      { once: true }
+    );
+    document.addEventListener("visibilitychange", tryRecover);
+    scheduleRetry();
+  });
+}
+
+// Some browsers never say that a context can be restored, so check as well.
+function scheduleRetry() {
+  clearTimeout(retryTimer);
+  const delay = RETRY_DELAYS[retries++];
+  if (delay !== undefined) retryTimer = setTimeout(tryRecover, delay);
+}
+
+function tryRecover() {
+  if (!lost || document.hidden) return;
+  if (!canCreateContext()) {
+    scheduleRetry();
+    return;
+  }
+  lost = false;
+  clearTimeout(retryTimer);
+  document.removeEventListener("visibilitychange", tryRecover);
+  for (const listener of [...resetListeners]) listener();
 }
 
 function now() {
@@ -116,7 +204,7 @@ function ensureSize(s: Shared, w: number, h: number) {
 
 function draw(entry: Entry, seconds: number) {
   const s = shared;
-  if (!s || !entry.devW || !entry.devH) return;
+  if (!s || entry.owner !== s || !entry.devW || !entry.devH) return;
   ensureSize(s, entry.devW, entry.devH);
 
   // OGL derives the viewport from these fields on every render call.
@@ -126,6 +214,9 @@ function draw(entry: Entry, seconds: number) {
   s.gl.scissor(0, 0, entry.devW, entry.devH);
 
   entry.onFrame(seconds);
+
+  // The browser takes a moment to say the context is gone. Keep the last frame.
+  if (s.gl.isContextLost()) return;
 
   // The effect occupies the bottom left corner of the shared canvas.
   entry.ctx.clearRect(0, 0, entry.devW, entry.devH);
@@ -144,6 +235,7 @@ function draw(entry: Entry, seconds: number) {
 
 function loop(time: number) {
   raf = 0;
+  if (!shared) return;
   let active = false;
   for (const entry of entries) {
     if (entry.ready && entry.visible && !entry.reduceMotion && !entry.paused) {
@@ -176,6 +268,11 @@ export interface Stage {
    * times. The last frame stays on screen while paused.
    */
   setPaused(paused: boolean): void;
+  /**
+   * Let uniforms hold CSS colors (see cssColor), following theme changes. Call
+   * once, after creating the program.
+   */
+  watchColors(uniforms: Record<string, { value: any }>): void;
   destroy(): void;
 }
 
@@ -198,6 +295,7 @@ export function createStage(container: HTMLElement, options: StageOptions): Stag
   container.appendChild(canvas);
 
   const entry: Entry = {
+    owner: s,
     canvas,
     ctx: canvas.getContext("2d")!,
     devW: 0,
@@ -213,6 +311,7 @@ export function createStage(container: HTMLElement, options: StageOptions): Stag
   let resizeObserver: ResizeObserver | undefined;
   let intersection: IntersectionObserver | undefined;
   let drawQueued = false;
+  let colors: ReturnType<typeof watchColors> | undefined;
 
   const drawQueuedFrame = () => {
     drawQueued = false;
@@ -266,6 +365,9 @@ export function createStage(container: HTMLElement, options: StageOptions): Stag
       return entry.reduceMotion;
     },
     invalidate,
+    watchColors(uniforms) {
+      colors = watchColors(container, uniforms, invalidate);
+    },
     setPaused(paused) {
       entry.paused = paused;
       if (!paused) wake();
@@ -277,13 +379,17 @@ export function createStage(container: HTMLElement, options: StageOptions): Stag
       intersection = new IntersectionObserver(([e]) => {
         entry.visible = e.isIntersecting;
         reportActive();
-        if (entry.visible) wake();
+        if (entry.visible) {
+          colors?.refresh();
+          wake();
+        }
       });
       intersection.observe(container);
       reportActive();
       motionQuery?.addEventListener("change", onMotionPreference);
     },
     destroy() {
+      colors?.destroy();
       resizeObserver?.disconnect();
       intersection?.disconnect();
       motionQuery?.removeEventListener("change", onMotionPreference);
@@ -352,6 +458,8 @@ export function disposeResources(
   gl: Renderer["gl"],
   res: { program?: any; texture?: any; geometry?: any }
 ) {
+  // What a lost context held is gone already, even if the browser restores it.
+  if (shared?.gl !== gl) return;
   if (res.program?.program) gl.deleteProgram(res.program.program);
   if (res.texture?.texture) gl.deleteTexture(res.texture.texture);
   if (res.geometry?.attributes) {

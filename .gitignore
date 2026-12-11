@@ -6,3 +6,4 @@ dist
 *.log
 .astro
 .svelte-kit
+test-results

@@ -4,10 +4,13 @@ import {
   Aurora,
   BorderBeam,
   Caustics,
+  Clouds,
   ContourLines,
+  DissolveText,
   DitherImage,
   DotGrid,
   DuotoneImage,
+  Fireflies,
   FogImage,
   GlitchImage,
   GridFloor,
@@ -22,6 +25,7 @@ import {
   LightRays,
   LiquidMetal,
   MeshGradient,
+  PageCurl,
   Particles,
   PixelImage,
   Plasma,
@@ -36,6 +40,7 @@ import {
   Starfield,
   TiltCard,
   Voronoi,
+  Waves,
 } from "@glimmerui/react";
 import { withBase } from "../../lib/url";
 
@@ -97,6 +102,15 @@ export function OgVisual({ component }: { component?: string }) {
       case "rain-image": return [<RainImage src={warm} alt="" style={fill} />, "light"];
       case "light-rays": return [<LightRays style={fill} />, "night"];
       case "plasma": return [<Plasma style={fill} />, "night"];
+      case "clouds": return [<Clouds style={fill} />, "light"];
+      case "waves": return [<Waves style={fill} />, "light"];
+      case "fireflies": return [<Fireflies style={fill} size={3.5} density={1.6} />, "night"];
+      case "page-curl": return [<PageCurl src={spheres} underSrc={warm} alt="" style={fill} />, "light"];
+      case "dissolve-text":
+        return [
+          <DissolveText text="Glimmer" progress={0.62} style={{ fontSize: "96px", fontWeight: 600, letterSpacing: "-0.04em", color: "#f4f4f6" }} />,
+          "night",
+        ];
       case "border-beam":
         return [
           <BorderBeam radius={20} length={0.45} border={2.5} style={{ width: "78%", padding: "36px", color: "#a3a1ad", fontSize: "26px" }}>

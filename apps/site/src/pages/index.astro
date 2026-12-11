@@ -9,10 +9,13 @@ import {
   Aurora,
   BorderBeam,
   Caustics,
+  Clouds,
   ContourLines,
+  DissolveText,
   DitherImage,
   DotGrid,
   DuotoneImage,
+  Fireflies,
   FogImage,
   GlitchImage,
   GridFloor,
@@ -26,6 +29,7 @@ import {
   LightRays,
   LiquidMetal,
   MeshGradient,
+  PageCurl,
   Particles,
   PixelImage,
   Plasma,
@@ -40,6 +44,7 @@ import {
   Starfield,
   TiltCard,
   Voronoi,
+  Waves,
 } from "@glimmerui/react";
 import { SwatchGrid } from "../components/marketing/SwatchGrid";
 import PanelCaption from "../components/marketing/PanelCaption.astro";
@@ -53,7 +58,7 @@ import { OG_HEIGHT, OG_WIDTH, ogImageUrl } from "../lib/og";
 
 const title = "Glimmer UI: WebGL shader components for React, Vue, Nuxt and Svelte";
 const description =
-  "37 WebGL components for React, Vue, Nuxt and Svelte: shader backgrounds, image and video effects, scroll transitions. CSS fallbacks and reduced motion built in.";
+  "42 WebGL components for React, Vue, Nuxt, Svelte and plain HTML: shader backgrounds, image and video effects, scroll transitions. They follow your theme's colors.";
 const canonical = new URL(withBase("/"), Astro.site).href;
 const image = ogImageUrl("index", Astro.site);
 // Structured data, so search engines know this is a code library.
@@ -66,7 +71,7 @@ const jsonLd = {
   image,
   codeRepository: "https://github.com/cnaallotey/glimmerui",
   programmingLanguage: ["TypeScript", "GLSL"],
-  runtimePlatform: ["React", "Vue", "Nuxt", "Svelte"],
+  runtimePlatform: ["React", "Vue", "Nuxt", "Svelte", "HTML"],
   license: "https://opensource.org/licenses/MIT",
 };
 
@@ -116,6 +121,13 @@ const icon = {
   rays: `<path d="M10 3v14M8 3 4.5 16M12 3l3.5 13M6 3 2.5 12M14 3l3.5 9"/>`,
   plasma: `<path d="M3 13c2-1 2-5 4-5s1 5 3.5 5 1.5-7 3.5-7 1.5 3 3 2.5"/>`,
   beam: `<rect x="3" y="4.5" width="14" height="11" rx="3"/><path d="M6 4.5h6" stroke-width="3"/>`,
+  clouds: `<path d="M6 15.5a3.5 3.5 0 0 1-.3-7A4.5 4.5 0 0 1 14.3 8 3.8 3.8 0 0 1 14 15.5z"/>`,
+  waves: `<path d="M2.5 7c2.5-2 5-2 7.5 0s5 2 7.5 0M2.5 11.5c2.5-2 5-2 7.5 0s5 2 7.5 0M2.5 16c2.5-2 5-2 7.5 0s5 2 7.5 0"/>`,
+  fireflies: `<circle cx="6" cy="7" r="1.2"/><circle cx="13.5" cy="12" r="1.2"/><path d="M6 3.5v1M6 9.5v1M2.5 7h1M8.5 7h1M13.5 8.5v1M13.5 14.5v1M10 12h1M16 12h1"/>`,
+  curl: `<path d="M5 3h10a1.5 1.5 0 0 1 1.5 1.5v7L11.5 17H5a1.5 1.5 0 0 1-1.5-1.5v-11A1.5 1.5 0 0 1 5 3z"/><path d="M16.5 11.5h-3.5a1.5 1.5 0 0 0-1.5 1.5V17"/>`,
+  dissolve: `<path d="M4 5h6M7 5v11"/><circle cx="12.5" cy="6" r=".7"/><circle cx="15.5" cy="8.5" r=".7"/><circle cx="12" cy="11" r=".7"/><circle cx="15" cy="13.5" r=".7"/><circle cx="11.5" cy="15.5" r=".7"/>`,
+  palette: `<path d="M10 3a7 7 0 1 0 0 14c1.2 0 1.7-.8 1.4-1.8-.4-1.3.3-2.2 1.6-2.2h1.5A2.5 2.5 0 0 0 17 10.5C17 6.3 13.9 3 10 3z"/><circle cx="7" cy="8" r=".8"/><circle cx="11" cy="6.5" r=".8"/><circle cx="6.5" cy="12" r=".8"/>`,
+  code: `<path d="m7 6-4 4 4 4M13 6l4 4-4 4"/>`,
   film: `<rect x="3" y="4.5" width="14" height="11" rx="2"/><path d="m8.5 7.5 4 2.5-4 2.5z"/>`,
   sliders: `<path d="M4 6h12M4 10h12M4 14h12"/><circle cx="7" cy="6" r="1.5"/><circle cx="13" cy="10" r="1.5"/><circle cx="9" cy="14" r="1.5"/>`,
   access: `<circle cx="10" cy="4.5" r="1.5"/><path d="M4 7.5 10 9l6-1.5M10 9v3.5M7 17l3-4.5 3 4.5"/>`,
@@ -162,6 +174,11 @@ const components = [
   { id: "light-rays", name: "LightRays", icon: icon.rays, lead: "Shafts of light from the top edge.", rest: "They drift on their own and lean toward the pointer." },
   { id: "plasma", name: "Plasma", icon: icon.plasma, lead: "Glowing strands of energy.", rest: "They flare, fade and bend toward the pointer." },
   { id: "border-beam", name: "BorderBeam", icon: icon.beam, lead: "A beam of light around a card's border.", rest: "It keeps its pace through the corners and speeds up on hover." },
+  { id: "clouds", name: "Clouds", icon: icon.clouds, lead: "Clouds drifting across a sky.", rest: "The pointer pushes a gap through them." },
+  { id: "waves", name: "Waves", icon: icon.waves, lead: "Layers of rolling waves.", rest: "They swell under the pointer." },
+  { id: "fireflies", name: "Fireflies", icon: icon.fireflies, lead: "Points of light wandering in the dark.", rest: "Each blinks in its own rhythm, and they gather around the pointer." },
+  { id: "page-curl", name: "PageCurl", icon: icon.curl, lead: "A page whose corner curls up.", rest: "It follows the pointer and shows the image underneath." },
+  { id: "dissolve-text", name: "DissolveText", icon: icon.dissolve, lead: "Text that dissolves into view.", rest: "Through a glowing edge, the first time it's on screen." },
 ];
 
 const behaviours = [
@@ -174,6 +191,9 @@ const behaviours = [
   { icon: icon.film, title: "Takes video too", text: "Every image effect plays a video, only while it's on screen." },
   { icon: icon.motion, title: "Follows the scroll", text: "Transitions run from the scroll position, with a prop or a hook." },
   { icon: icon.sliders, title: "Tuned in the docs", text: "Change any prop live, start from a preset, and copy the code." },
+  { icon: icon.palette, title: "Wears your theme", text: "Colors can be CSS variables, and change when your theme does." },
+  { icon: icon.spark, title: "Recovers by itself", text: "If the browser drops WebGL, effects start again without a reload." },
+  { icon: icon.code, title: "Works without a framework", text: "Every effect is also an HTML tag, from one script." },
 ];
 
 const footerLinks = [
@@ -186,6 +206,7 @@ const footerLinks = [
       ["Vue", "/docs/vue/"],
       ["Nuxt", "/docs/nuxt/"],
       ["Svelte", "/docs/svelte/"],
+      ["HTML", "/docs/html/"],
     ],
   },
   {
@@ -198,6 +219,7 @@ const footerLinks = [
       ["Accessibility", "/docs/guides/accessibility/"],
       ["Performance", "/docs/guides/performance/"],
       ["Server rendering", "/docs/guides/server-rendering/"],
+      ["Colors and themes", "/docs/guides/theming/"],
       ["Scroll", "/docs/guides/scroll/"],
       ["Images and video", "/docs/guides/images/"],
       ["Core API", "/docs/guides/core-api/"],
@@ -227,7 +249,7 @@ const footerLinks = [
     <meta property="og:image" content={image} />
     <meta property="og:image:width" content={String(OG_WIDTH)} />
     <meta property="og:image:height" content={String(OG_HEIGHT)} />
-    <meta property="og:image:alt" content="Glimmer UI: thirty-seven shader effects for React, Vue, Nuxt and Svelte" />
+    <meta property="og:image:alt" content="Glimmer UI: forty-two shader effects for React, Vue, Nuxt, Svelte and plain HTML" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -269,7 +291,7 @@ const footerLinks = [
             <span class="mk-badge"><Fragment set:html={svg(icon.spark)} />WebGL components</span>
           </span>
           <h1 id="hero-title" class="mk-display">
-            Thirty-seven shader effects for React, Vue, Nuxt and Svelte.{" "}
+            Forty-two shader effects for React, Vue, Nuxt, Svelte and plain HTML.{" "}
             <span class="mk-tone">Each one is a component you drop into a page.</span>
           </h1>
           <fieldset id="stack" class="mk-stack">
@@ -348,7 +370,7 @@ const footerLinks = [
         <div class="mk-wrap mk-intro">
           <span class="mk-badge"><Fragment set:html={svg(icon.context)} />Components</span>
           <h2 id="components-title" class="mk-heading">
-            Thirty-seven effects, one shared WebGL context.{" "}
+            Forty-two effects, one shared WebGL context.{" "}
             <span class="mk-tone">Every one is an ordinary component with props.</span>
           </h2>
         </div>
@@ -736,6 +758,49 @@ const footerLinks = [
               </div>
               <PanelCaption c={components[36]} svg={svg} />
             </article>
+
+            <article id="c-clouds" class="mk-panel" data-panel="clouds">
+              <div class="mk-panel-stage">
+                <Clouds client:visible className="mk-panel-media" data-glimmer="" />
+              </div>
+              <PanelCaption c={components[37]} svg={svg} />
+            </article>
+
+            <article id="c-waves" class="mk-panel" data-panel="waves">
+              <div class="mk-panel-stage">
+                <Waves client:visible className="mk-panel-media" data-glimmer="" />
+              </div>
+              <PanelCaption c={components[38]} svg={svg} />
+            </article>
+
+            <article id="c-fireflies" class="mk-panel" data-panel="fireflies">
+              <div class="mk-panel-stage">
+                <Fireflies client:visible className="mk-panel-media" data-glimmer="" />
+              </div>
+              <PanelCaption c={components[39]} svg={svg} />
+            </article>
+
+            <article id="c-page-curl" class="mk-panel" data-panel="page-curl">
+              <div class="mk-panel-stage">
+                <PageCurl
+                  client:visible
+                  className="mk-panel-media"
+                  src={withBase("/demo-spheres.png")}
+                  underSrc={withBase("/demo-alt.png")}
+                  corner={84}
+                  alt="Glossy colored spheres on a page, with a warm dotted pattern underneath"
+                  data-glimmer=""
+                />
+              </div>
+              <PanelCaption c={components[40]} svg={svg} />
+            </article>
+
+            <article id="c-dissolve-text" class="mk-panel" data-panel="dissolve-text">
+              <div class="mk-panel-stage mk-panel-stage--center mk-panel-stage--night">
+                <DissolveText client:visible text="Out of thin air" className="mk-demo-text mk-demo-text--light" data-glimmer="" />
+              </div>
+              <PanelCaption c={components[41]} svg={svg} />
+            </article>
           </div>
         </div>
       </section>
@@ -794,12 +859,12 @@ const footerLinks = [
               <dd>WebGL context for every effect on a page</dd>
             </div>
             <div class="mk-cell">
-              <dt><span data-count="37">37</span></dt>
+              <dt><span data-count="42">42</span></dt>
               <dd>components, each with a CSS fallback</dd>
             </div>
             <div class="mk-cell">
               <dt><span data-count="4">4</span></dt>
-              <dd>frameworks: React, Vue, Nuxt and Svelte</dd>
+              <dd>frameworks, or none at all</dd>
             </div>
             <div class="mk-cell">
               <dt><span data-effect-count>44</span></dt>
@@ -860,7 +925,7 @@ const footerLinks = [
             <Fragment set:html={logo} />
             <span>Glimmer UI</span>
           </a>
-          <p>WebGL components for React, Vue, Nuxt and Svelte. MIT licensed.</p>
+          <p>WebGL components for React, Vue, Nuxt, Svelte and HTML. MIT licensed.</p>
         </div>
         {
           footerLinks.map((group) => (

@@ -1,13 +1,13 @@
-import { Color } from "ogl";
+import { cssColor } from "./color";
 import { createBackground, type BackgroundController } from "./background";
 import { noiseChunk } from "./shaders";
 
 export interface CausticsOptions {
-  /** Water color at the bottom of the element, as a hex value. */
+  /** Water color at the bottom of the element, as any CSS color. */
   deep?: string;
-  /** Water color at the top of the element, as a hex value. */
+  /** Water color at the top of the element, as any CSS color. */
   shallow?: string;
-  /** Color of the light lines, as a hex value. */
+  /** Color of the light lines, as any CSS color. */
   light?: string;
   /** Time multiplier. 1 is the default speed. */
   speed?: number;
@@ -88,9 +88,9 @@ export function createCaustics(
       speed: o.speed ?? 1,
     }),
     uniforms: (r) => ({
-      uDeep: new Color(r.deep),
-      uShallow: new Color(r.shallow),
-      uLight: new Color(r.light),
+      uDeep: cssColor(r.deep),
+      uShallow: cssColor(r.shallow),
+      uLight: cssColor(r.light),
     }),
     fallback: (r) => `linear-gradient(to top, ${r.deep}, ${r.shallow})`,
     speed: (r) => r.speed,

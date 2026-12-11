@@ -1,6 +1,6 @@
 import type { Values } from "./controls";
 
-export const frameworks = ["React", "Vue", "Svelte", "JavaScript"] as const;
+export const frameworks = ["React", "Vue", "Svelte", "HTML", "JavaScript"] as const;
 export type Framework = (typeof frameworks)[number];
 
 export interface Snippet {
@@ -52,8 +52,44 @@ function attribute(framework: Framework, name: string, value: unknown): string {
 const isObjectList = (value: unknown): value is object[] =>
   Array.isArray(value) && typeof value[0] === "object";
 
+const kebab = (name: string) => name.replace(/(?!^)[A-Z]/g, (c) => `-${c}`).toLowerCase();
+
+/** Text as HTML content. */
+const content = (value: string) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+function htmlCode({ name, fixed = {}, props, children, sized = true }: Snippet): string {
+  const tag = `gl-${kebab(name)}`;
+  const values: Record<string, unknown> = { ...fixed, ...props };
+  let inside = children ?? "";
+  // Text goes between the tags, a button goes around a real one, and the
+  // images of a transition are real images.
+  if (name.endsWith("Text")) {
+    inside = content(String(values.text ?? ""));
+    delete values.text;
+  }
+  if (name === "ShaderButton") inside = `<button>${inside}</button>`;
+  for (const [key, value] of Object.entries(values)) {
+    if (!isObjectList(value)) continue;
+    inside = (value as { src: string; alt: string }[]).map((v) => `<img src="${attr(v.src)}" alt="${attr(v.alt)}">`).join("\n  ");
+    delete values[key];
+  }
+  const attrs = Object.entries(values)
+    .filter(([, v]) => v !== false)
+    .map(([k, v]) => (v === true ? kebab(k) : `${kebab(k)}="${attr(Array.isArray(v) ? v.join(", ") : String(v))}"`));
+  if (sized) attrs.push('style="height: 24rem"');
+  const oneLine = `<${tag}${attrs.map((a) => ` ${a}`).join("")}>`;
+  const open = oneLine.length <= 64 ? oneLine : `<${tag}\n${attrs.map((a) => `  ${a}\n`).join("")}>`;
+  const markup = inside
+    ? name.endsWith("Text") || name === "ShaderButton"
+      ? `${open}${inside}</${tag}>`
+      : `${open}\n  ${inside}\n</${tag}>`
+    : `${open}</${tag}>`;
+  return `<script src="https://cdn.jsdelivr.net/npm/@glimmerui/elements@0.3"></script>\n\n${markup}`;
+}
+
 export function codeFor(framework: Framework, snippet: Snippet): string {
   const { name, fixed = {}, props, children, sized = true } = snippet;
+  if (framework === "HTML") return htmlCode(snippet);
   if (framework === "JavaScript") {
     const options: Record<string, unknown> = { ...fixed, ...props };
     delete options.alt;

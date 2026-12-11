@@ -25,3 +25,10 @@ jobs:
       # Packages build first because the typecheck resolves them through dist.
       - run: pnpm build
       - run: pnpm typecheck
+      # In the Chrome that comes with the runner.
+      - run: pnpm test
+      - uses: actions/upload-artifact@v5
+        if: failure()
+        with:
+          name: test-results
+          path: apps/e2e/test-results

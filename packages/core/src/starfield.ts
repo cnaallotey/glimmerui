@@ -1,10 +1,10 @@
-import { Color } from "ogl";
+import { cssColor } from "./color";
 import { createBackground, type BackgroundController } from "./background";
 
 export interface StarfieldOptions {
-  /** Star color, as a hex value. */
+  /** Star color, as any CSS color. */
   color?: string;
-  /** Sky color, as a hex value. */
+  /** Sky color, as any CSS color. */
   background?: string;
   /** How many stars, as a multiplier. 1 is the default. */
   density?: number;
@@ -84,8 +84,8 @@ export function createStarfield(
       speed: o.speed ?? 1,
     }),
     uniforms: (r) => ({
-      uColor: new Color(r.color),
-      uBg: new Color(r.background),
+      uColor: cssColor(r.color),
+      uBg: cssColor(r.background),
       uDensity: r.density,
     }),
     fallback: (r) =>

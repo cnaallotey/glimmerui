@@ -1,11 +1,13 @@
-import { Color, Mesh, Program, Triangle } from "ogl";
+import { Mesh, Program, Triangle } from "ogl";
+import { recoverable } from "./recover";
+import { cssColor } from "./color";
 import { gradientVertex } from "./shaders";
 import { createStage, disposeResources, prefersReducedMotion, supportsWebGL } from "./stage";
 
 export interface CursorTrailOptions {
-  /** Color at the head of the trail, as a hex value. */
+  /** Color at the head of the trail, as any CSS color. */
   color?: string;
-  /** Color at the end of the trail, as a hex value. */
+  /** Color at the end of the trail, as any CSS color. */
   tail?: string;
   /** Width of the trail at its head, in CSS pixels. */
   width?: number;
@@ -69,6 +71,13 @@ void main() {
 export function createCursorTrail(
   container: HTMLElement,
   options: CursorTrailOptions = {}
+): CursorTrailController {
+  return recoverable(options, (o) => buildCursorTrail(container, o));
+}
+
+function buildCursorTrail(
+  container: HTMLElement,
+  options: CursorTrailOptions
 ): CursorTrailController {
   const resolve = (o: CursorTrailOptions) => ({
     color: o.color ?? "#e0457b",
@@ -136,10 +145,11 @@ export function createCursorTrail(
       uCount: { value: o.length },
       uWidth: { value: o.width },
       uFade: { value: 0 },
-      uColor: { value: new Color(o.color) },
-      uTail: { value: new Color(o.tail) },
+      uColor: { value: cssColor(o.color) },
+      uTail: { value: cssColor(o.tail) },
     },
   });
+  stage.watchColors(program.uniforms);
   const geometry = new Triangle(gl);
   mesh = new Mesh(gl, { geometry, program });
 
@@ -169,8 +179,8 @@ export function createCursorTrail(
       o = resolve(next);
       program.uniforms.uCount.value = o.length;
       program.uniforms.uWidth.value = o.width;
-      program.uniforms.uColor.value = new Color(o.color);
-      program.uniforms.uTail.value = new Color(o.tail);
+      program.uniforms.uColor.value = cssColor(o.color);
+      program.uniforms.uTail.value = cssColor(o.tail);
     },
     destroy() {
       window.removeEventListener("pointermove", onMove);

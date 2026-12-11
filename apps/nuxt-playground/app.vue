@@ -67,6 +67,11 @@ const progress = useScrollProgress(story, { range: "within" });
   <ImageTransition class="card" :images="slides" scroll effect="ripple" />
   <ImageReveal class="card" src="/demo.png" reveal-src="/demo-alt.png" scroll alt="Reveals on scroll" />
   <HalftoneImage class="card" src="/demo-video.mp4" alt="Halftone video" />
+  <Clouds class="card"><h1>Clouds</h1></Clouds>
+  <Waves class="card"><h1>Waves</h1></Waves>
+  <Fireflies class="card"><h1>Fireflies</h1></Fireflies>
+  <PageCurl class="card" src="/demo-spheres.png" under-src="/demo-alt.png" alt="Spheres on a page that curls" />
+  <div class="card" style="background: #0e0d12"><h1><DissolveText text="DissolveText" /></h1></div>
   <section ref="story" style="height: 300vh">
     <ImageTransition
       class="card"

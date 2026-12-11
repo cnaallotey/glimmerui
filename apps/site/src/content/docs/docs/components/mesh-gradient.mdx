@@ -40,17 +40,26 @@ Four colors, each anchored to a point that wanders slowly around its corner, ble
     </MeshGradient>
     ```
   </TabItem>
+  <TabItem label="HTML">
+    ```html
+    <script src="https://cdn.jsdelivr.net/npm/@glimmerui/elements@0.3"></script>
+
+    <gl-mesh-gradient colors="#3b1d8f, #e0457b, #f9b44c, #22d3ee" style="height: 24rem">
+      <h1>Summer sale</h1>
+    </gl-mesh-gradient>
+    ```
+  </TabItem>
 </Tabs>
 
 ## Props
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `colors` | `[string, string, string, string]` | `["#3b1d8f", "#e0457b", "#f9b44c", "#22d3ee"]` | Four hex colors, starting top left and going clockwise. |
+| `colors` | `[string, string, string, string]` | `["#3b1d8f", "#e0457b", "#f9b44c", "#22d3ee"]` | Four colors, starting top left and going clockwise. |
 | `grain` | `number` | `0.5` | Film grain strength, from 0 to 1. Grain hides banding in large, smooth areas. |
 | `speed` | `number` | `1` | How fast the colors wander. `0` holds them still. |
 
-The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/) and [Svelte](/docs/svelte/).
+Colors can be [any CSS color](/docs/guides/theming/), including a variable. The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/), [Svelte](/docs/svelte/) and [HTML](/docs/html/).
 
 ## Behavior
 

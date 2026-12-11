@@ -40,17 +40,26 @@ An animated gradient of three colors. Moving the pointer over it pulls the gradi
     </ShaderGradient>
     ```
   </TabItem>
+  <TabItem label="HTML">
+    ```html
+    <script src="https://cdn.jsdelivr.net/npm/@glimmerui/elements@0.3"></script>
+
+    <gl-shader-gradient colors="#3b1d8f, #e0457b, #f9b44c" speed="1" style="height: 20rem">
+      <h1>Hello</h1>
+    </gl-shader-gradient>
+    ```
+  </TabItem>
 </Tabs>
 
 ## Props
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `colors` | `[string, string, string]` | `["#3b1d8f", "#e0457b", "#f9b44c"]` | The three colors the shader blends, as hex values. |
+| `colors` | `[string, string, string]` | `["#3b1d8f", "#e0457b", "#f9b44c"]` | The three colors the shader blends. |
 | `speed` | `number` | `1` | How fast the gradient moves. `0` holds it still. |
 | `intensity` | `number` | `0` | How strongly the pointer pulls the gradient before the first hover, from 0 to 1. |
 
-The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/) and [Svelte](/docs/svelte/).
+Colors can be [any CSS color](/docs/guides/theming/), including a variable. The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/), [Svelte](/docs/svelte/) and [HTML](/docs/html/).
 
 ## Behavior
 

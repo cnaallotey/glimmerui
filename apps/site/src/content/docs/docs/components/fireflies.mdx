@@ -1,0 +1,70 @@
+---
+title: Fireflies
+description: Fireflies that wander, blink and gather around the pointer.
+---
+
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+import { FirefliesDemo } from "@/components/demos/FirefliesDemo";
+
+Points of light that wander through the dark, each blinking in its own rhythm. Those near the pointer drift toward it. Quiet enough to sit behind text.
+
+<FirefliesDemo client:visible />
+
+## Usage
+
+<Tabs syncKey="framework">
+  <TabItem label="React">
+    ```tsx
+    import { Fireflies } from "@glimmerui/react";
+
+    <Fireflies background="#0a1410" className="h-96">
+      <h1>Summer evenings</h1>
+    </Fireflies>
+    ```
+  </TabItem>
+  <TabItem label="Vue">
+    ```vue
+    <Fireflies background="#0a1410" class="h-96">
+      <h1>Summer evenings</h1>
+    </Fireflies>
+    ```
+  </TabItem>
+  <TabItem label="Svelte">
+    ```svelte
+    <script>
+      import { Fireflies } from "@glimmerui/svelte";
+    </script>
+
+    <Fireflies background="#0a1410" class="h-96">
+      <h1>Summer evenings</h1>
+    </Fireflies>
+    ```
+  </TabItem>
+  <TabItem label="HTML">
+    ```html
+    <script src="https://cdn.jsdelivr.net/npm/@glimmerui/elements@0.3"></script>
+
+    <gl-fireflies background="#0a1410" style="height: 24rem">
+      <h1>Summer evenings</h1>
+    </gl-fireflies>
+    ```
+  </TabItem>
+</Tabs>
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `color` | `string` | `"#e8f27a"` | Color of the fireflies. |
+| `background` | `string` | `"#0a1410"` | Color of the night. Dark colors work best. |
+| `density` | `number` | `1` | How many there are. `2` is twice as many. |
+| `size` | `number` | `2.5` | Size of each one's body, in CSS pixels. The glow grows with it. |
+| `speed` | `number` | `1` | How fast they wander and blink. `0` holds them still. |
+
+Colors can be [any CSS color](/docs/guides/theming/), including a variable. The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/), [Svelte](/docs/svelte/) and [HTML](/docs/html/).
+
+## Behavior
+
+- There are about as many per square inch at any element size.
+- Without WebGL, the element gets a couple of glowing dots on `background`.
+- The canvas is hidden from assistive technology. Children stay accessible.

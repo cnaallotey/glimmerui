@@ -1,0 +1,18 @@
+{
+  "name": "e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build && cp ../../packages/elements/dist/glimmer.min.js dist/",
+    "preview": "vite preview",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "@glimmerui/core": "workspace:*",
+    "@glimmerui/elements": "workspace:*"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "vite": "^6.0.0"
+  }
+}

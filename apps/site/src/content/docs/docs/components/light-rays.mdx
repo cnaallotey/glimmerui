@@ -40,20 +40,29 @@ Shafts of light falling from a point above the element, widening, parting and cl
     </LightRays>
     ```
   </TabItem>
+  <TabItem label="HTML">
+    ```html
+    <script src="https://cdn.jsdelivr.net/npm/@glimmerui/elements@0.3"></script>
+
+    <gl-light-rays color="#ffbe78" background="#0c0d14" style="height: 24rem">
+      <h1>Golden hour</h1>
+    </gl-light-rays>
+    ```
+  </TabItem>
 </Tabs>
 
 ## Props
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `color` | `string` | `"#ffbe78"` | Color of the light, as a hex value. |
-| `background` | `string` | `"#0c0d14"` | Color behind the light, as a hex value. Dark colors work best. |
+| `color` | `string` | `"#ffbe78"` | Color of the light. |
+| `background` | `string` | `"#0c0d14"` | Color behind the light. Dark colors work best. |
 | `origin` | `number` | `0.5` | Where the light comes from along the top edge, from 0 (left) to 1 (right). |
 | `spread` | `number` | `1` | How wide the rays fan out, from 0.2 to 2. |
 | `intensity` | `number` | `1` | Brightness of the light. |
 | `speed` | `number` | `1` | How fast the shafts drift. `0` holds them still. |
 
-The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/) and [Svelte](/docs/svelte/).
+Colors can be [any CSS color](/docs/guides/theming/), including a variable. The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/), [Svelte](/docs/svelte/) and [HTML](/docs/html/).
 
 ## Behavior
 

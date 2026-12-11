@@ -1,0 +1,70 @@
+---
+title: DissolveText
+description: Text that dissolves into view through a glowing edge.
+---
+
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+import { DissolveTextDemo } from "@/components/demos/DissolveTextDemo";
+
+Text that appears the first time it's on screen, eaten in from the left through a noisy, glowing edge. It stays real text: selectable, searchable and read by screen readers.
+
+<DissolveTextDemo client:visible />
+
+## Usage
+
+<Tabs syncKey="framework">
+  <TabItem label="React">
+    ```tsx
+    import { DissolveText } from "@glimmerui/react";
+
+    <h1 className="text-7xl font-semibold">
+      <DissolveText text="Out of thin air" />
+    </h1>
+    ```
+  </TabItem>
+  <TabItem label="Vue">
+    ```vue
+    <h1 class="text-7xl font-semibold">
+      <DissolveText text="Out of thin air" />
+    </h1>
+    ```
+  </TabItem>
+  <TabItem label="Svelte">
+    ```svelte
+    <script>
+      import { DissolveText } from "@glimmerui/svelte";
+    </script>
+
+    <h1 class="text-7xl font-semibold">
+      <DissolveText text="Out of thin air" />
+    </h1>
+    ```
+  </TabItem>
+  <TabItem label="HTML">
+    ```html
+    <script src="https://cdn.jsdelivr.net/npm/@glimmerui/elements@0.3"></script>
+
+    <h1><gl-dissolve-text>Out of thin air</gl-dissolve-text></h1>
+    ```
+  </TabItem>
+</Tabs>
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `text` | `string` | required | The text. Use `\n` for line breaks; lines don't wrap. |
+| `color` | `string` | `"currentColor"` | Color of the text. It defaults to the color around it. |
+| `glow` | `string` | `"#f9b44c"` | Color of the edge while it dissolves. |
+| `duration` | `number` | `1.4` | How long the text takes to appear, in seconds. |
+| `scroll` | `boolean` | `false` | Appears as it scrolls through the screen, and back, instead of once on its own. |
+| `progress` | `number` | none | Set it yourself, from 0 (gone) to 1 (all there). Replaces `scroll`. |
+
+Colors can be [any CSS color](/docs/guides/theming/), including a variable. The component also takes any `span` attribute. See [React](/docs/react/), [Vue](/docs/vue/), [Svelte](/docs/svelte/) and [HTML](/docs/html/).
+
+## Behavior
+
+- It plays once, when about a third of it is on screen. A new `text` plays again.
+- Set the font, size and weight with CSS, on the component or anything around it.
+- With reduced motion, the text is simply there. `scroll` and `progress` still move it, since they follow the user.
+- Without WebGL, the plain text shows.

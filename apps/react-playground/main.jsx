@@ -5,11 +5,14 @@ import {
   Aurora,
   BorderBeam,
   Caustics,
+  Clouds,
   ContourLines,
   CursorTrail,
+  DissolveText,
   DitherImage,
   DotGrid,
   DuotoneImage,
+  Fireflies,
   FogImage,
   GlitchImage,
   GridFloor,
@@ -24,6 +27,7 @@ import {
   LightRays,
   LiquidMetal,
   MeshGradient,
+  PageCurl,
   Particles,
   PixelImage,
   Plasma,
@@ -38,6 +42,7 @@ import {
   Starfield,
   TiltCard,
   Voronoi,
+  Waves,
   useScrollProgress,
 } from "@glimmerui/react";
 
@@ -162,6 +167,11 @@ createRoot(document.getElementById("root")).render(
       <AsciiImage className="card" src="/demo-video.mp4" colored alt="Video in text" />
       <TiltCard className="card" src="/demo-video.mp4" alt="Tilting video" />
       <RainImage className="card" src="/demo-video.mp4" paused alt="Paused video" />
+      <Clouds className="card"><h1>Clouds</h1></Clouds>
+      <Waves className="card"><h1>Waves</h1></Waves>
+      <Fireflies className="card"><h1>Fireflies</h1></Fireflies>
+      <PageCurl className="card" src="/demo-spheres.png" underSrc="/demo-alt.png" alt="Spheres on a page that curls" />
+      <div className="card" style={{ background: "#0e0d12" }}><h1><DissolveText text="DissolveText" /></h1></div>
       <ScrollStory />
     </>
   )

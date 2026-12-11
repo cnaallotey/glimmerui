@@ -40,18 +40,27 @@ A flight through deep space: stars come out of the distance, grow and streak pas
     </Starfield>
     ```
   </TabItem>
+  <TabItem label="HTML">
+    ```html
+    <script src="https://cdn.jsdelivr.net/npm/@glimmerui/elements@0.3"></script>
+
+    <gl-starfield background="#05040a" style="height: 24rem">
+      <h1>Launch day</h1>
+    </gl-starfield>
+    ```
+  </TabItem>
 </Tabs>
 
 ## Props
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `color` | `string` | `"#ffffff"` | Star color, as a hex value. |
-| `background` | `string` | `"#05040a"` | Sky color, as a hex value. |
+| `color` | `string` | `"#ffffff"` | Star color. |
+| `background` | `string` | `"#05040a"` | Sky color. |
 | `density` | `number` | `1` | How many stars, as a multiplier. |
 | `speed` | `number` | `1` | Flight speed. Hovering doubles it. `0` holds the stars still. |
 
-The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/) and [Svelte](/docs/svelte/).
+Colors can be [any CSS color](/docs/guides/theming/), including a variable. The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/), [Svelte](/docs/svelte/) and [HTML](/docs/html/).
 
 ## Behavior
 

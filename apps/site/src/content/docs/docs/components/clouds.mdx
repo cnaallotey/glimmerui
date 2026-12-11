@@ -1,0 +1,70 @@
+---
+title: Clouds
+description: A sky of drifting clouds that part around the pointer.
+---
+
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+import { CloudsDemo } from "@/components/demos/CloudsDemo";
+
+Clouds that billow and drift across a sky, lit from the upper left. The pointer pushes a gap through them. Change the three colors for a sunset, a storm or an overcast morning.
+
+<CloudsDemo client:visible />
+
+## Usage
+
+<Tabs syncKey="framework">
+  <TabItem label="React">
+    ```tsx
+    import { Clouds } from "@glimmerui/react";
+
+    <Clouds sky="#3f8fd6" horizon="#cfe6f5" className="h-96">
+      <h1>Above it all</h1>
+    </Clouds>
+    ```
+  </TabItem>
+  <TabItem label="Vue">
+    ```vue
+    <Clouds sky="#3f8fd6" horizon="#cfe6f5" class="h-96">
+      <h1>Above it all</h1>
+    </Clouds>
+    ```
+  </TabItem>
+  <TabItem label="Svelte">
+    ```svelte
+    <script>
+      import { Clouds } from "@glimmerui/svelte";
+    </script>
+
+    <Clouds sky="#3f8fd6" horizon="#cfe6f5" class="h-96">
+      <h1>Above it all</h1>
+    </Clouds>
+    ```
+  </TabItem>
+  <TabItem label="HTML">
+    ```html
+    <script src="https://cdn.jsdelivr.net/npm/@glimmerui/elements@0.3"></script>
+
+    <gl-clouds sky="#3f8fd6" horizon="#cfe6f5" style="height: 24rem">
+      <h1>Above it all</h1>
+    </gl-clouds>
+    ```
+  </TabItem>
+</Tabs>
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `sky` | `string` | `"#3f8fd6"` | Color of the sky at the top. |
+| `horizon` | `string` | `"#cfe6f5"` | Color of the sky at the bottom. |
+| `color` | `string` | `"#ffffff"` | Color of the sunlit side of the clouds. Their shaded side mixes it with `sky`. |
+| `cover` | `number` | `0.5` | How much of the sky is covered, from 0 (clear) to 1 (overcast). |
+| `speed` | `number` | `1` | How fast the clouds drift. `0` holds them still. |
+
+Colors can be [any CSS color](/docs/guides/theming/), including a variable. The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/), [Svelte](/docs/svelte/) and [HTML](/docs/html/).
+
+## Behavior
+
+- Clouds are soft and often bright, so check that text over them has enough contrast, or give it a shadow.
+- Without WebGL, the element gets a CSS gradient from `horizon` to `sky`.
+- The canvas is hidden from assistive technology. Children stay accessible.

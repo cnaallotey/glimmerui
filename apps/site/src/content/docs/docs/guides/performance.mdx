@@ -26,6 +26,8 @@ Each visible effect costs one full-screen shader pass and one canvas copy per fr
 
 `RainImage`, `FogImage` and the `"zoom"` transition sample the image many times per pixel, so they cost several times as much as the others. Use them once or twice per screen. `ScrollImage` measures its position every frame, which is cheap unless the page changes layout constantly.
 
-## Known limit
+## When the browser drops WebGL
 
-If the browser loses the shared WebGL context, for example after a GPU driver reset, effects stop updating until the page reloads. Recovering automatically isn't implemented yet.
+Browsers sometimes take a page's WebGL context away: when the graphics driver resets, or when a phone needs the memory of a tab in the background. Effects then keep their last frame on screen, and start again by themselves once the browser allows it, usually within a second. They come back with their current props. Images load again from the browser's cache, and animations start over.
+
+If it happens more than four times in a minute, something is crashing the graphics card. Effects then stay still until the page reloads.

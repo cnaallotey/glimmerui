@@ -45,18 +45,28 @@ Give the element the same `border-radius` as the `radius` prop, and its own padd
     </SpotlightCard>
     ```
   </TabItem>
+  <TabItem label="HTML">
+    ```html
+    <script src="https://cdn.jsdelivr.net/npm/@glimmerui/elements@0.3"></script>
+
+    <gl-spotlight-card radius="16" style="border-radius: 16px; padding: 28px">
+      <h3>Pro plan</h3>
+      <p>Unlimited projects and priority support.</p>
+    </gl-spotlight-card>
+    ```
+  </TabItem>
 </Tabs>
 
 ## Props
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `color` | `string` | `"#e0457b"` | Color of the border light and spotlight, as a hex value. |
-| `background` | `string` | `"#16151c"` | Card fill color, as a hex value. |
+| `color` | `string` | `"#e0457b"` | Color of the border light and spotlight. |
+| `background` | `string` | `"#16151c"` | Card fill color. |
 | `radius` | `number` | `16` | Corner radius in CSS pixels. Match it with the element's `border-radius`. |
 | `border` | `number` | `1.5` | Border width in CSS pixels. |
 
-The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/) and [Svelte](/docs/svelte/).
+Colors can be [any CSS color](/docs/guides/theming/), including a variable. The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/), [Svelte](/docs/svelte/) and [HTML](/docs/html/).
 
 ## Behavior
 

@@ -1,0 +1,88 @@
+---
+title: PageCurl
+description: An image on a page whose corner curls up after the pointer.
+---
+
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+import { PageCurlDemo } from "@/components/demos/PageCurlDemo";
+
+A page with its corner turned up. Hovering takes hold of the corner and curls the page back after the pointer, showing what's underneath: another image, or a color.
+
+<PageCurlDemo client:visible />
+
+## Usage
+
+<Tabs syncKey="framework">
+  <TabItem label="React">
+    ```tsx
+    import { PageCurl } from "@glimmerui/react";
+
+    <PageCurl
+      src="/cover.jpg"
+      underSrc="/page-one.jpg"
+      alt="The spring catalog, with its first page underneath"
+      className="h-96"
+    />
+    ```
+  </TabItem>
+  <TabItem label="Vue">
+    ```vue
+    <PageCurl
+      src="/cover.jpg"
+      under-src="/page-one.jpg"
+      alt="The spring catalog, with its first page underneath"
+      class="h-96"
+    />
+    ```
+  </TabItem>
+  <TabItem label="Svelte">
+    ```svelte
+    <script>
+      import { PageCurl } from "@glimmerui/svelte";
+    </script>
+
+    <PageCurl
+      src="/cover.jpg"
+      underSrc="/page-one.jpg"
+      alt="The spring catalog, with its first page underneath"
+      class="h-96"
+    />
+    ```
+  </TabItem>
+  <TabItem label="HTML">
+    ```html
+    <script src="https://cdn.jsdelivr.net/npm/@glimmerui/elements@0.3"></script>
+
+    <gl-page-curl
+      src="/cover.jpg"
+      under-src="/page-one.jpg"
+      alt="The spring catalog, with its first page underneath"
+      style="height: 24rem"
+    ></gl-page-curl>
+    ```
+  </TabItem>
+</Tabs>
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `src` | `string` | required | Image or video URL. Must be same origin or served with CORS headers. See [Images and video](/docs/guides/images/). |
+| `alt` | `string` | required | Describes the image for screen readers. |
+| `underSrc` | `string` | none | Image or video under the page. Same rules as `src`. |
+| `paper` | `string` | `"#f4f1ea"` | Color of the back of the page. |
+| `background` | `string` | `"#1b1a22"` | Color under the page when there's no `underSrc`. |
+| `corner` | `number` | `56` | How far the corner is turned up at rest, in CSS pixels. `0` lies flat. |
+| `curl` | `number` | `34` | Radius of the curl, in CSS pixels. |
+| `video` | `boolean` | `false` | Set it when `src` is a video whose URL doesn't end in a video extension. See [Images and video](/docs/guides/images/#video). |
+| `paused` | `boolean` | `false` | Holds a video on its current frame. |
+
+Colors can be [any CSS color](/docs/guides/theming/), including a variable. The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/), [Svelte](/docs/svelte/) and [HTML](/docs/html/).
+
+## Behavior
+
+- The picture shows through the back of the page faintly.
+- On touch screens, a tap curls the page to the tapped point and another tap lets it go.
+- Describe both images in `alt`, since people can see either.
+- With reduced motion, the page follows the pointer without springing.
+- Without WebGL, the element shows the plain image or video.

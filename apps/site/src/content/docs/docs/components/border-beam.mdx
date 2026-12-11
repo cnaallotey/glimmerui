@@ -43,22 +43,32 @@ A card with a beam of light that runs around its border and glows on the fill be
     </BorderBeam>
     ```
   </TabItem>
+  <TabItem label="HTML">
+    ```html
+    <script src="https://cdn.jsdelivr.net/npm/@glimmerui/elements@0.3"></script>
+
+    <gl-border-beam radius="16" style="border-radius: 16px; padding: 28px">
+      <h3>Deploying</h3>
+      <p>Building your site.</p>
+    </gl-border-beam>
+    ```
+  </TabItem>
 </Tabs>
 
 ## Props
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `color` | `string` | `"#f9b44c"` | Color at the head of the beam, as a hex value. |
-| `tail` | `string` | `"#e0457b"` | Color the beam fades through behind its head, as a hex value. |
-| `background` | `string` | `"#16151c"` | Card fill color, as a hex value. |
+| `color` | `string` | `"#f9b44c"` | Color at the head of the beam. |
+| `tail` | `string` | `"#e0457b"` | Color the beam fades through behind its head. |
+| `background` | `string` | `"#16151c"` | Card fill color. |
 | `radius` | `number` | `16` | Corner radius in CSS pixels. Match it with the element's own `border-radius`. |
 | `border` | `number` | `1.5` | Border width in CSS pixels. |
 | `length` | `number` | `0.3` | Length of the beam as a share of the way around, from 0.05 to 1. |
 | `beams` | `number` | `1` | How many beams share the border, from 1 to 4. |
 | `speed` | `number` | `1` | How fast the beams run. At `1` a lap takes six seconds. Negative goes the other way. |
 
-The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/) and [Svelte](/docs/svelte/).
+Colors can be [any CSS color](/docs/guides/theming/), including a variable. The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/), [Svelte](/docs/svelte/) and [HTML](/docs/html/).
 
 ## Behavior
 

@@ -1,4 +1,4 @@
-import { Color } from "ogl";
+import { cssColor } from "./color";
 import { createImageEffect, type ImageEffectBaseOptions, type ImageEffectController } from "./imageEffect";
 import { coverChunk, noiseChunk } from "./shaders";
 
@@ -9,7 +9,7 @@ export interface RainImageOptions extends ImageEffectBaseOptions {
   speed?: number;
   /** How steamed up the glass is, from 0 to 1. Defaults to 0.7. */
   fog?: number;
-  /** Color of the fog, as a hex value. */
+  /** Color of the fog, as any CSS color. */
   tint?: string;
   /** Radius of the dry, clear area around the pointer, in CSS pixels. Defaults to 130. */
   radius?: number;
@@ -153,7 +153,7 @@ export function createRainImage(container: HTMLElement, options: RainImageOption
       uAmount: r.amount,
       uSpeed: r.speed,
       uFog: r.fog,
-      uTint: new Color(r.tint),
+      uTint: cssColor(r.tint),
       uRadius: r.radius,
     }),
   });

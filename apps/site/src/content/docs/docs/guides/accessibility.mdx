@@ -5,16 +5,16 @@ description: How Glimmer UI handles screen readers, reduced motion and touch.
 
 ## Screen readers
 
-- The image components (`ImageDistortion`, `TiltCard`, `HoloCard`, `ImageReveal`, `LensImage`, `HalftoneImage`, `PixelImage`, `GlitchImage`, `DitherImage`, `AsciiImage`, `DuotoneImage`, `FogImage`, `KaleidoscopeImage`, `ImageTransition`, `ScrollImage`, `RippleImage` and `RainImage`) have `role="img"` and use your `alt` text as their label, so they read like an image. Write `alt` the way you would for an `<img>`. For `ImageReveal`, describe both images. `ImageTransition` takes an `alt` for each image and uses the one on show.
+- The image components (`ImageDistortion`, `TiltCard`, `HoloCard`, `ImageReveal`, `LensImage`, `HalftoneImage`, `PixelImage`, `GlitchImage`, `DitherImage`, `AsciiImage`, `DuotoneImage`, `FogImage`, `KaleidoscopeImage`, `ImageTransition`, `ScrollImage`, `RippleImage`, `RainImage` and `PageCurl`) have `role="img"` and use your `alt` text as their label, so they read like an image. Write `alt` the way you would for an `<img>`. For `ImageReveal`, describe both images. `ImageTransition` takes an `alt` for each image and uses the one on show.
 - The canvas inside every component is hidden from assistive technology.
-- The backgrounds (`ShaderGradient`, `Aurora`, `DotGrid`, `LiquidMetal`, `Particles`, `MeshGradient`, `Silk`, `Caustics`, `ContourLines`, `Starfield`, `Voronoi`, `GridFloor`, `InkSmoke`, `LightRays`, `Plasma`, `SpotlightCard` and `BorderBeam`) are decorative, so they have no role. Their children are read normally.
+- The backgrounds (`ShaderGradient`, `Aurora`, `DotGrid`, `LiquidMetal`, `Particles`, `MeshGradient`, `Silk`, `Caustics`, `ContourLines`, `Starfield`, `Voronoi`, `GridFloor`, `InkSmoke`, `LightRays`, `Plasma`, `Clouds`, `Waves`, `Fireflies`, `SpotlightCard` and `BorderBeam`) are decorative, so they have no role. Their children are read normally.
 
 Because the image components are images to assistive technology, anything you put inside them is treated as part of the image and isn't read out or reachable separately. Keep links, buttons and important text outside them, or use one of the backgrounds for content that sits over an effect.
 
 ## Buttons, text and the cursor trail
 
 - `ShaderButton` is a real `<button>`: it takes focus, works with Enter and Space, and lights up on keyboard focus as well as hover. Keep a visible focus ring.
-- `ShaderText` keeps its text in the page as real text, so screen readers read it and people can select and copy it.
+- `ShaderText` and `DissolveText` keep their text in the page as real text, so screen readers read it and people can select and copy it.
 - `CursorTrail` is hidden from assistive technology, ignores the pointer, and stays off when reduced motion is on.
 
 ## Reduced motion
@@ -24,7 +24,8 @@ When the user has turned on reduced motion in their system settings, every effec
 - holds a still frame instead of animating continuously,
 - still follows the pointer, but jumps to each new position instead of easing there,
 - skips the fade when an image loads,
-- holds a video on its first frame.
+- holds a video on its first frame,
+- shows `DissolveText` without dissolving it.
 
 The components watch the setting, so a change takes effect without a reload.
 

@@ -1,13 +1,13 @@
-import { Color } from "ogl";
+import { cssColor } from "./color";
 import { createImageEffect, type ImageEffectBaseOptions, type ImageEffectController } from "./imageEffect";
 import { coverChunk } from "./shaders";
 
 export interface DitherImageOptions extends ImageEffectBaseOptions {
   /** Size of each dither dot, in CSS pixels. Defaults to 2. */
   pixel?: number;
-  /** Dark color, as a hex value. */
+  /** Dark color, as any CSS color. */
   ink?: string;
-  /** Light color, as a hex value. */
+  /** Light color, as any CSS color. */
   paper?: string;
   /** Radius of the full-color area around the pointer, in CSS pixels. Defaults to 140. */
   radius?: number;
@@ -78,8 +78,8 @@ export function createDitherImage(
     }),
     uniforms: (r) => ({
       uPixel: r.pixel,
-      uInk: new Color(r.ink),
-      uPaper: new Color(r.paper),
+      uInk: cssColor(r.ink),
+      uPaper: cssColor(r.paper),
       uRadius: r.radius,
     }),
   });

@@ -1,0 +1,102 @@
+---
+title: HTML
+description: Use Glimmer UI on any site with a script tag and plain HTML tags.
+---
+
+Every effect is also an HTML tag, so you can use it with no framework and no build step: on a static page, or in a site builder that lets you add your own HTML.
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/@glimmerui/elements@0.3"></script>
+
+<gl-aurora style="height: 24rem">
+  <h1>Night shift</h1>
+</gl-aurora>
+```
+
+The script is one file of about 75 kB, gzipped. Load it once per page, anywhere.
+
+If you do have a build step, install it instead. Importing it defines the tags.
+
+```bash
+npm install @glimmerui/elements
+```
+
+```js
+import "@glimmerui/elements";
+```
+
+## The tags
+
+A tag is its component's name in lower case, with `gl-` in front: `Aurora` is `<gl-aurora>` and `HalftoneImage` is `<gl-halftone-image>`. Always write the closing tag.
+
+Attributes are the component's props, with dashes. Each [component's page](/docs/components/shader-gradient/) lists them.
+
+| Kind of prop | In React | In HTML |
+| --- | --- | --- |
+| Text and colors | `color="#e0457b"` | `color="#e0457b"` |
+| Numbers | `maxTilt={0.3}` | `max-tilt="0.3"` |
+| Lists | `colors={["#000", "#fff"]}` | `colors="#000, #fff"` |
+| True or false | `colored` | `colored` |
+
+## Size
+
+Give each tag a height. Effects fill their element, and an element with no height shows nothing.
+
+Before the script loads, a tag has no size of its own. To keep the page from jumping, set the size in CSS rather than waiting for it:
+
+```css
+gl-aurora {
+  display: block;
+  height: 24rem;
+}
+```
+
+## Images
+
+Image tags take `src` and `alt`, like `<img>`. See [Images and video](/docs/guides/images/) for where images can come from.
+
+```html
+<gl-tilt-card src="/cover.jpg" alt="Album cover" style="height: 20rem"></gl-tilt-card>
+```
+
+`<gl-image-transition>` moves between the images inside it:
+
+```html
+<gl-image-transition effect="ripple" scroll style="height: 24rem">
+  <img src="/one.jpg" alt="The harbor at dawn">
+  <img src="/two.jpg" alt="The harbor at dusk">
+</gl-image-transition>
+```
+
+## Buttons and text
+
+`<gl-shader-button>` goes around a real button or link, which keeps working as usual:
+
+```html
+<gl-shader-button><a href="/signup">Start free trial</a></gl-shader-button>
+```
+
+Text tags show the text inside them:
+
+```html
+<h1><gl-dissolve-text>Out of thin air</gl-dissolve-text></h1>
+```
+
+## From JavaScript
+
+Every option is also a property, and changing one updates the running effect. Lists are arrays.
+
+```js
+const aurora = document.querySelector("gl-aurora");
+aurora.speed = 2;
+aurora.colors = ["#818cf8", "#e879f9", "#f472b6"];
+aurora.speed = undefined; // back to the attribute, or the default
+```
+
+`scroll` is the exception, since every element already has a `scroll()` method. Set it as an attribute.
+
+`controller` is the effect itself, with [the core's methods](/docs/guides/core-api/#controller-methods), such as `setPointer`.
+
+## Frameworks with tags of their own
+
+Use [React](/docs/react/), [Vue](/docs/vue/), [Nuxt](/docs/nuxt/) or [Svelte](/docs/svelte/) packages where you can: they check your props and follow the framework's own habits. The tags are for everywhere else, such as Angular, Solid or Lit.

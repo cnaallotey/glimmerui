@@ -1,5 +1,6 @@
 import { Mesh, Program, Triangle } from "ogl";
 import { motionValue } from "motion";
+import { recoverable } from "./recover";
 import { gradientVertex } from "./shaders";
 import {
   animateTo,
@@ -40,6 +41,14 @@ export interface BackgroundController<O> {
 }
 
 export function createBackground<O, R>(
+  container: HTMLElement,
+  options: O,
+  spec: BackgroundSpec<O, R>
+): BackgroundController<O> {
+  return recoverable(options, (o) => buildBackground(container, o, spec));
+}
+
+function buildBackground<O, R>(
   container: HTMLElement,
   options: O,
   spec: BackgroundSpec<O, R>
@@ -91,6 +100,7 @@ export function createBackground<O, R>(
     uniforms[name] = { value };
   }
   program = new Program(gl, { vertex: gradientVertex, fragment: spec.fragment, uniforms });
+  stage.watchColors(program.uniforms);
   const geometry = new Triangle(gl);
   mesh = new Mesh(gl, { geometry, program });
 

@@ -1,12 +1,12 @@
-import { Color } from "ogl";
+import { cssColor } from "./color";
 import { createBackground, type BackgroundController } from "./background";
 
 export interface GridFloorOptions {
-  /** Grid line color, as a hex value. */
+  /** Grid line color, as any CSS color. */
   color?: string;
-  /** Glow along the horizon, as a hex value. */
+  /** Glow along the horizon, as any CSS color. */
   glow?: string;
-  /** Sky and floor color, as a hex value. */
+  /** Sky and floor color, as any CSS color. */
   background?: string;
   /** How fast the grid rolls toward you. 1 is the default speed. */
   speed?: number;
@@ -78,9 +78,9 @@ export function createGridFloor(container: HTMLElement, options: GridFloorOption
       speed: o.speed ?? 1,
     }),
     uniforms: (r) => ({
-      uColor: new Color(r.color),
-      uGlow: new Color(r.glow),
-      uBg: new Color(r.background),
+      uColor: cssColor(r.color),
+      uGlow: cssColor(r.glow),
+      uBg: cssColor(r.background),
     }),
     fallback: (r) =>
       [

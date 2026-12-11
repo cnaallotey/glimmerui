@@ -49,17 +49,26 @@ Render it once, anywhere, for example in your app's root layout. It doesn't need
     <CursorTrail color="#e0457b" tail="#f9b44c" />
     ```
   </TabItem>
+  <TabItem label="HTML">
+    ```html
+    <script src="https://cdn.jsdelivr.net/npm/@glimmerui/elements@0.3"></script>
+
+    <gl-cursor-trail color="#e0457b" tail="#f9b44c"></gl-cursor-trail>
+    ```
+  </TabItem>
 </Tabs>
 
 ## Props
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `color` | `string` | `"#e0457b"` | Color at the head of the trail, as a hex value. |
-| `tail` | `string` | `"#f9b44c"` | Color at the end of the trail, as a hex value. |
+| `color` | `string` | `"#e0457b"` | Color at the head of the trail. |
+| `tail` | `string` | `"#f9b44c"` | Color at the end of the trail. |
 | `width` | `number` | `10` | Width of the trail at its head, in CSS pixels. |
 | `length` | `number` | `20` | How long the trail is, from 4 to 40 segments. |
 | `zIndex` | `number` | `9999` | Stacking order of the trail's layer. |
+
+Colors can be [any CSS color](/docs/guides/theming/), including a variable.
 
 ## Behavior
 

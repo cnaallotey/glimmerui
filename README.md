@@ -1,10 +1,10 @@
 # Glimmer UI
 
-Open source WebGL UI components for React, Vue, Nuxt and Svelte, animated with Motion.
+Open source WebGL UI components for React, Vue, Nuxt, Svelte and plain HTML, animated with Motion.
 
 ## How it works
 
-`@glimmerui/core` holds the WebGL effects (built on OGL) and is framework agnostic. Pointer and hover input is smoothed with Motion values and fed into shader uniforms. `@glimmerui/react`, `@glimmerui/vue` and `@glimmerui/svelte` are thin wrappers, so every framework gets the same effects from one codebase.
+`@glimmerui/core` holds the WebGL effects (built on OGL) and is framework agnostic. Pointer and hover input is smoothed with Motion values and fed into shader uniforms. `@glimmerui/react`, `@glimmerui/vue`, `@glimmerui/svelte` and `@glimmerui/elements` are thin wrappers, so all of them get the same effects from one codebase.
 
 ## Components
 
@@ -47,6 +47,11 @@ Open source WebGL UI components for React, Vue, Nuxt and Svelte, animated with M
 | `LightRays` | Shafts of light that lean toward the pointer |
 | `Plasma` | Glowing strands of energy that bend toward the pointer |
 | `BorderBeam` | A card with a beam of light running around its border |
+| `Clouds` | A sky of drifting clouds that part around the pointer |
+| `Waves` | Layers of rolling waves that swell under the pointer |
+| `Fireflies` | Points of light that wander, blink and gather around the pointer |
+| `PageCurl` | An image on a page whose corner curls up after the pointer |
+| `DissolveText` | Text that dissolves into view through a glowing edge |
 
 ## Packages
 
@@ -57,6 +62,7 @@ Open source WebGL UI components for React, Vue, Nuxt and Svelte, animated with M
 | `@glimmerui/vue` | Vue components |
 | `@glimmerui/nuxt` | Nuxt module that auto-imports the Vue components, client only |
 | `@glimmerui/svelte` | Svelte 5 components |
+| `@glimmerui/elements` | HTML tags such as `<gl-aurora>`, for any site |
 
 ## Install
 
@@ -65,6 +71,7 @@ npm install @glimmerui/react   # React
 npm install @glimmerui/vue     # Vue
 npm install @glimmerui/nuxt    # Nuxt
 npm install @glimmerui/svelte  # Svelte and SvelteKit
+npm install @glimmerui/elements # HTML tags
 ```
 
 ## Usage
@@ -121,6 +128,18 @@ Svelte 5:
 <ImageDistortion src="/photo.jpg" alt="Team photo" class="h-80" />
 ```
 
+Plain HTML, with no build step:
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/@glimmerui/elements@0.3"></script>
+
+<gl-shader-gradient colors="#3b1d8f, #e0457b, #f9b44c" style="height: 16rem">
+  <h1>Hello</h1>
+</gl-shader-gradient>
+```
+
+Colors can be any CSS color, including a variable such as `var(--brand)`. Effects follow it when the theme changes.
+
 Every component passes other attributes (`id`, `style`, `data-*`, `aria-*`, event handlers) to its root element, and the React components forward `ref` to it (`bind:ref` in Svelte). Hover effects respond to mouse and pen, not touch.
 
 Every image component also plays a video: pass its URL as `src`. `ImageReveal` and `ImageTransition` can follow the scroll, and `useScrollProgress` (React, Vue, Nuxt) or the `scrollProgress` action (Svelte) drives any other prop.
@@ -129,7 +148,7 @@ Image and video sources must be same origin or served with CORS headers, because
 
 ## Principles
 
-1. Every component falls back to plain CSS when WebGL is unavailable.
+1. Every component falls back to plain CSS when WebGL is unavailable, and starts again by itself if the browser drops it.
 2. Animation pauses offscreen and respects `prefers-reduced-motion`. With reduced motion you get a still frame that updates only on input.
 3. The canvas lives in its own host element, so no framework reconciles it.
 4. Shared plumbing (context, resize, visibility, cleanup) lives in one `createStage` helper, so a new effect only describes its scene.
@@ -140,6 +159,7 @@ Image and video sources must be same origin or served with CORS headers, because
 pnpm install
 pnpm build
 pnpm typecheck
+pnpm test        # in Chrome, after pnpm build
 
 # Each dev script builds the packages it uses first.
 
@@ -156,10 +176,11 @@ The site is live at https://cnaallotey.github.io/glimmerui/ and redeploys on eve
 
 ## Adding an effect
 
-1. Write the shader in `packages/core/src/shaders.ts`.
-2. Add a `create...` function in `packages/core/src` that builds a program and calls `createStage`. Drive inputs with `animateTo` and `bindValue` so reduced motion works, and give the controller an `update(options)` that changes uniforms in place instead of rebuilding.
-3. Export it from `packages/core/src/index.ts`.
-4. Add a thin wrapper in `packages/react`, `packages/vue` and `packages/svelte` that creates the effect once and passes later prop changes to `update`, then a demo in each playground.
+1. Add a `create...` function in `packages/core/src` and export it from `index.ts`. Backgrounds build on `createBackground`, image effects on `createImageEffect` and cards on `createTiltEffect`, which handle resizing, the pointer, reduced motion, fallbacks and recovery. Wrap color options in `cssColor()` so they follow the theme.
+2. If it needs a program of its own, use `createStage` inside `recoverable`, drive inputs with `animateTo` and `bindValue`, and call `stage.watchColors` once the program exists. Give the controller an `update(options)` that changes uniforms in place.
+3. Add a thin wrapper in `packages/react`, `packages/vue` and `packages/svelte`, its name in `packages/nuxt/src/module.ts`, and a tag in `packages/elements/src/tags.ts`. Put it in each playground.
+4. Add its options to `apps/e2e/tests/effects.ts`. The tests then check that it draws, updates, cleans up, falls back and exists in every package.
+5. Add a docs page and a demo, and run `pnpm --filter site og` for its social card.
 
 ## Shared context
 
@@ -167,7 +188,7 @@ Browsers allow roughly 16 WebGL contexts per page. Glimmer uses one offscreen co
 
 ## Releasing
 
-Versions and changelogs are managed with [Changesets](https://changesets.dev). The five `@glimmerui/*` packages always share one version.
+Versions and changelogs are managed with [Changesets](https://changesets.dev). The six `@glimmerui/*` packages always share one version.
 
 1. In a pull request that changes a package, run `pnpm changeset` and describe the change.
 2. When it merges, the Release workflow opens or updates a "Version packages" pull request that bumps versions and writes the changelogs.
@@ -192,10 +213,6 @@ npm only lets you add a trusted publisher to a package that already exists, so t
 4. On npmjs.com, open each package's settings and add a GitHub Actions trusted publisher with the repository `cnaallotey/glimmerui` and the workflow file `release.yml`. Then, under "Publishing access", disallow tokens.
 
 From then on, releases go out through the workflow.
-
-## Known limits
-
-If the browser drops the shared WebGL context (for example after a GPU reset), effects stop updating until the page reloads. Recovery is not implemented yet.
 
 ## License
 

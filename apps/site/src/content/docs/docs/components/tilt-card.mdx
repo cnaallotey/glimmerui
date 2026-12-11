@@ -34,6 +34,13 @@ An image card that tilts toward the pointer in real 3D perspective, with a glare
     <TiltCard src="/cover.jpg" alt="Album cover" maxTilt={0.3} radius={16} class="h-80" />
     ```
   </TabItem>
+  <TabItem label="HTML">
+    ```html
+    <script src="https://cdn.jsdelivr.net/npm/@glimmerui/elements@0.3"></script>
+
+    <gl-tilt-card src="/cover.jpg" alt="Album cover" max-tilt="0.3" radius="16" style="height: 20rem"></gl-tilt-card>
+    ```
+  </TabItem>
 </Tabs>
 
 ## Props
@@ -48,7 +55,7 @@ An image card that tilts toward the pointer in real 3D perspective, with a glare
 | `video` | `boolean` | `false` | Set it when `src` is a video whose URL doesn't end in a video extension. See [Images and video](/docs/guides/images/#video). |
 | `paused` | `boolean` | `false` | Holds a video on its current frame. |
 
-The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/) and [Svelte](/docs/svelte/).
+The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/), [Svelte](/docs/svelte/) and [HTML](/docs/html/).
 
 ## Behavior
 

@@ -1,11 +1,11 @@
-import { Color } from "ogl";
+import { cssColor } from "./color";
 import { createBackground, type BackgroundController } from "./background";
 import { noiseChunk } from "./shaders";
 
 export interface SilkOptions {
-  /** Fabric color, as a hex value. */
+  /** Fabric color, as any CSS color. */
   color?: string;
-  /** Color of the sheen along the folds, as a hex value. */
+  /** Color of the sheen along the folds, as any CSS color. */
   sheen?: string;
   /** How many folds cross the surface. 1 is the default. */
   folds?: number;
@@ -69,8 +69,8 @@ export function createSilk(container: HTMLElement, options: SilkOptions = {}): S
       speed: o.speed ?? 1,
     }),
     uniforms: (r) => ({
-      uColor: new Color(r.color),
-      uSheen: new Color(r.sheen),
+      uColor: cssColor(r.color),
+      uSheen: cssColor(r.sheen),
       uFolds: r.folds,
     }),
     fallback: (r) =>

@@ -1,11 +1,11 @@
-import { Color } from "ogl";
+import { cssColor } from "./color";
 import { createBackground, type BackgroundController } from "./background";
 import { noiseChunk } from "./shaders";
 
 export interface SpotlightCardOptions {
-  /** Color of the border light and spotlight, as a hex value. */
+  /** Color of the border light and spotlight, as any CSS color. */
   color?: string;
-  /** Card fill color, as a hex value. */
+  /** Card fill color, as any CSS color. */
   background?: string;
   /** Corner radius in CSS pixels. Match it with the element's own border-radius. */
   radius?: number;
@@ -65,8 +65,8 @@ export function createSpotlightCard(
       border: Math.max(0.5, o.border ?? 1.5),
     }),
     uniforms: (r) => ({
-      uColor: new Color(r.color),
-      uBg: new Color(r.background),
+      uColor: cssColor(r.color),
+      uBg: cssColor(r.background),
       uRadius: r.radius,
       uBorder: r.border,
     }),

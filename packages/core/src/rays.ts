@@ -1,11 +1,11 @@
-import { Color } from "ogl";
+import { cssColor } from "./color";
 import { createBackground, type BackgroundController } from "./background";
 import { noiseChunk } from "./shaders";
 
 export interface LightRaysOptions {
-  /** Color of the light, as a hex value. */
+  /** Color of the light, as any CSS color. */
   color?: string;
-  /** Color behind it, as a hex value. */
+  /** Color behind it, as any CSS color. */
   background?: string;
   /** Where the light comes from along the top edge, from 0 (left) to 1 (right). */
   origin?: number;
@@ -83,8 +83,8 @@ export function createLightRays(
       speed: o.speed ?? 1,
     }),
     uniforms: (r) => ({
-      uColor: new Color(r.color),
-      uBg: new Color(r.background),
+      uColor: cssColor(r.color),
+      uBg: cssColor(r.background),
       uOrigin: r.origin,
       uSpread: r.spread,
       uIntensity: r.intensity,

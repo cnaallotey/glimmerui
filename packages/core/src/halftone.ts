@@ -1,13 +1,13 @@
-import { Color } from "ogl";
+import { cssColor } from "./color";
 import { createImageEffect, type ImageEffectBaseOptions, type ImageEffectController } from "./imageEffect";
 import { halftoneFragment } from "./shaders";
 
 export interface HalftoneImageOptions extends ImageEffectBaseOptions {
   /** Distance between dot centers, in CSS pixels. Defaults to 8. */
   cell?: number;
-  /** Dot color, as a hex value. Defaults to near-black. */
+  /** Dot color, as any CSS color. Defaults to near-black. */
   ink?: string;
-  /** Paper color behind the dots, as a hex value. Defaults to off-white. */
+  /** Paper color behind the dots, as any CSS color. Defaults to off-white. */
   paper?: string;
   /** Radius of the full-color area around the pointer, in CSS pixels. Defaults to 140. */
   radius?: number;
@@ -29,8 +29,8 @@ export function createHalftoneImage(
     }),
     uniforms: (r) => ({
       uCell: r.cell,
-      uInk: new Color(r.ink),
-      uPaper: new Color(r.paper),
+      uInk: cssColor(r.ink),
+      uPaper: cssColor(r.paper),
       uRadius: r.radius,
     }),
   });

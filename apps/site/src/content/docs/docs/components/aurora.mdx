@@ -40,18 +40,27 @@ Three curtains of light drift across a dark sky, each brightest along its lower 
     </Aurora>
     ```
   </TabItem>
+  <TabItem label="HTML">
+    ```html
+    <script src="https://cdn.jsdelivr.net/npm/@glimmerui/elements@0.3"></script>
+
+    <gl-aurora colors="#2dd4bf, #a3e635, #a855f7" background="#0b1026" style="height: 24rem">
+      <h1>Night shift</h1>
+    </gl-aurora>
+    ```
+  </TabItem>
 </Tabs>
 
 ## Props
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `colors` | `[string, string, string]` | `["#2dd4bf", "#a3e635", "#a855f7"]` | One hex color for each curtain, from lowest to highest. |
-| `background` | `string` | `"#0b1026"` | Sky color behind the light, as a hex value. Dark colors look most like a night sky. |
+| `colors` | `[string, string, string]` | `["#2dd4bf", "#a3e635", "#a855f7"]` | One color for each curtain, from lowest to highest. |
+| `background` | `string` | `"#0b1026"` | Sky color behind the light. Dark colors look most like a night sky. |
 | `speed` | `number` | `1` | How fast the light moves. `0` holds it still. |
 | `intensity` | `number` | `0` | How strongly the pointer pulls the light before the first hover, from 0 to 1. |
 
-The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/) and [Svelte](/docs/svelte/).
+Colors can be [any CSS color](/docs/guides/theming/), including a variable. The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/), [Svelte](/docs/svelte/) and [HTML](/docs/html/).
 
 ## Behavior
 

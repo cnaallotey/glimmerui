@@ -1,5 +1,7 @@
-import { Color, Mesh, Program, Triangle } from "ogl";
+import { Mesh, Program, Triangle } from "ogl";
 import { motionValue } from "motion";
+import { recoverable } from "./recover";
+import { cssColor } from "./color";
 import { gradientFragment, gradientVertex } from "./shaders";
 import {
   animateTo,
@@ -10,7 +12,7 @@ import {
 } from "./stage";
 
 export interface ShaderGradientOptions {
-  /** Three CSS hex colors blended by the shader. */
+  /** Three CSS colors blended by the shader. */
   colors?: [string, string, string];
   /** Time multiplier. 1 is the default speed. */
   speed?: number;
@@ -33,6 +35,13 @@ const DEFAULT_COLORS: [string, string, string] = ["#3b1d8f", "#e0457b", "#f9b44c
 export function createShaderGradient(
   container: HTMLElement,
   options: ShaderGradientOptions = {}
+): ShaderGradientController {
+  return recoverable(options, (o) => buildShaderGradient(container, o));
+}
+
+function buildShaderGradient(
+  container: HTMLElement,
+  options: ShaderGradientOptions
 ): ShaderGradientController {
   let colors = options.colors ?? DEFAULT_COLORS;
   let speed = options.speed ?? 1;
@@ -84,11 +93,12 @@ export function createShaderGradient(
       uRes: { value: [1, 1] },
       uPointer: { value: [0.5, 0.5] },
       uIntensity: { value: restIntensity },
-      uC1: { value: new Color(colors[0]) },
-      uC2: { value: new Color(colors[1]) },
-      uC3: { value: new Color(colors[2]) },
+      uC1: { value: cssColor(colors[0]) },
+      uC2: { value: cssColor(colors[1]) },
+      uC3: { value: cssColor(colors[2]) },
     },
   });
+  stage.watchColors(program.uniforms);
   const geometry = new Triangle(gl);
   mesh = new Mesh(gl, { geometry, program });
 
@@ -114,9 +124,9 @@ export function createShaderGradient(
     setIntensity,
     update(next) {
       colors = next.colors ?? DEFAULT_COLORS;
-      program.uniforms.uC1.value = new Color(colors[0]);
-      program.uniforms.uC2.value = new Color(colors[1]);
-      program.uniforms.uC3.value = new Color(colors[2]);
+      program.uniforms.uC1.value = cssColor(colors[0]);
+      program.uniforms.uC2.value = cssColor(colors[1]);
+      program.uniforms.uC3.value = cssColor(colors[2]);
       speed = next.speed ?? 1;
       const nextIntensity = next.intensity ?? 0;
       if (nextIntensity !== restIntensity) {

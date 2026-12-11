@@ -1,12 +1,14 @@
-import { Color, Mesh, Program, Triangle } from "ogl";
+import { Mesh, Program, Triangle } from "ogl";
 import { motionValue } from "motion";
+import { recoverable } from "./recover";
+import { cssColor } from "./color";
 import { dotGridFragment, gradientVertex } from "./shaders";
 import { animateTo, bindValue, createStage, disposeResources, supportsWebGL } from "./stage";
 
 export interface DotGridOptions {
-  /** Dot color, as a hex value. */
+  /** Dot color, as any CSS color. */
   color?: string;
-  /** Color the dots take on near the pointer, as a hex value. */
+  /** Color the dots take on near the pointer, as any CSS color. */
   accent?: string;
   /** Distance between dot centers, in CSS pixels. */
   spacing?: number;
@@ -47,6 +49,13 @@ function resolve(options: DotGridOptions) {
 export function createDotGrid(
   container: HTMLElement,
   options: DotGridOptions = {}
+): DotGridController {
+  return recoverable(options, (o) => buildDotGrid(container, o));
+}
+
+function buildDotGrid(
+  container: HTMLElement,
+  options: DotGridOptions
 ): DotGridController {
   // CSS fallback: the same grid of dots, without the pointer.
   if (!supportsWebGL()) {
@@ -92,13 +101,14 @@ export function createDotGrid(
       uPointer: { value: [0.5, 0.5] },
       uHover: { value: 0 },
       uTime: { value: 0 },
-      uColor: { value: new Color(o.color) },
-      uAccent: { value: new Color(o.accent) },
+      uColor: { value: cssColor(o.color) },
+      uAccent: { value: cssColor(o.accent) },
       uSpacing: { value: o.spacing },
       uSize: { value: o.size },
       uRadius: { value: o.radius },
     },
   });
+  stage.watchColors(program.uniforms);
   const geometry = new Triangle(gl);
   mesh = new Mesh(gl, { geometry, program });
 
@@ -122,8 +132,8 @@ export function createDotGrid(
     },
     update(next) {
       const r = resolve(next);
-      program.uniforms.uColor.value = new Color(r.color);
-      program.uniforms.uAccent.value = new Color(r.accent);
+      program.uniforms.uColor.value = cssColor(r.color);
+      program.uniforms.uAccent.value = cssColor(r.accent);
       program.uniforms.uSpacing.value = r.spacing;
       program.uniforms.uSize.value = r.size;
       program.uniforms.uRadius.value = r.radius;

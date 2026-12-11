@@ -1,11 +1,11 @@
-import { Color } from "ogl";
+import { cssColor } from "./color";
 import { createImageEffect, type ImageEffectBaseOptions, type ImageEffectController } from "./imageEffect";
 import { coverChunk, noiseChunk } from "./shaders";
 
 export interface FogImageOptions extends ImageEffectBaseOptions {
   /** How frosted the glass is, from 0 to 1. Defaults to 1. */
   frost?: number;
-  /** Color of the fog, as a hex value. */
+  /** Color of the fog, as any CSS color. */
   tint?: string;
   /** Radius of the clear area around the pointer, in CSS pixels. Defaults to 120. */
   radius?: number;
@@ -70,6 +70,6 @@ export function createFogImage(container: HTMLElement, options: FogImageOptions)
       tint: o.tint ?? "#f4f4f6",
       radius: o.radius ?? 120,
     }),
-    uniforms: (r) => ({ uFrost: r.frost, uTint: new Color(r.tint), uRadius: r.radius }),
+    uniforms: (r) => ({ uFrost: r.frost, uTint: cssColor(r.tint), uRadius: r.radius }),
   });
 }

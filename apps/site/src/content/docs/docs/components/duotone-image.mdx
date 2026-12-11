@@ -34,6 +34,13 @@ Prints an image in two colors: shadows in one, highlights in the other. On hover
     <DuotoneImage src="/team.jpg" alt="The team on the roof" dark="#1a1538" light="#e0457b" class="h-96" />
     ```
   </TabItem>
+  <TabItem label="HTML">
+    ```html
+    <script src="https://cdn.jsdelivr.net/npm/@glimmerui/elements@0.3"></script>
+
+    <gl-duotone-image src="/team.jpg" alt="The team on the roof" dark="#1a1538" light="#e0457b" style="height: 24rem"></gl-duotone-image>
+    ```
+  </TabItem>
 </Tabs>
 
 ## Props
@@ -42,12 +49,12 @@ Prints an image in two colors: shadows in one, highlights in the other. On hover
 | --- | --- | --- | --- |
 | `src` | `string` | required | Image or video URL. Must be same origin or served with CORS headers. See [Images and video](/docs/guides/images/). |
 | `alt` | `string` | required | Describes the image for screen readers. |
-| `dark` | `string` | `"#3b1d8f"` | Color for the image's shadows, as a hex value. |
-| `light` | `string` | `"#f9b44c"` | Color for the image's highlights, as a hex value. |
+| `dark` | `string` | `"#3b1d8f"` | Color for the image's shadows. |
+| `light` | `string` | `"#f9b44c"` | Color for the image's highlights. |
 | `video` | `boolean` | `false` | Set it when `src` is a video whose URL doesn't end in a video extension. See [Images and video](/docs/guides/images/#video). |
 | `paused` | `boolean` | `false` | Holds a video on its current frame. |
 
-The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/) and [Svelte](/docs/svelte/).
+Colors can be [any CSS color](/docs/guides/theming/), including a variable. The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/), [Svelte](/docs/svelte/) and [HTML](/docs/html/).
 
 ## Behavior
 

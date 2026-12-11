@@ -1,11 +1,11 @@
-import { Color } from "ogl";
+import { cssColor } from "./color";
 import { createBackground, type BackgroundController } from "./background";
 import { noiseChunk } from "./shaders";
 
 export interface PlasmaOptions {
-  /** Three hex colors: the outer glow, the strands, and their hot core. */
+  /** Three CSS colors: the outer glow, the strands, and their hot core. */
   colors?: [string, string, string];
-  /** Color behind it, as a hex value. */
+  /** Color behind it, as any CSS color. */
   background?: string;
   /** How fine the strands are. 1 is the default; higher is busier. */
   scale?: number;
@@ -94,10 +94,10 @@ export function createPlasma(container: HTMLElement, options: PlasmaOptions = {}
       speed: o.speed ?? 1,
     }),
     uniforms: (r) => ({
-      uC1: new Color(r.colors[0]),
-      uC2: new Color(r.colors[1]),
-      uC3: new Color(r.colors[2]),
-      uBg: new Color(r.background),
+      uC1: cssColor(r.colors[0]),
+      uC2: cssColor(r.colors[1]),
+      uC3: cssColor(r.colors[2]),
+      uBg: cssColor(r.background),
       uScale: r.scale,
       uIntensity: r.intensity,
     }),

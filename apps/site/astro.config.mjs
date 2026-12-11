@@ -39,6 +39,7 @@ export default defineConfig({
             { label: "Vue", slug: "docs/vue" },
             { label: "Nuxt", slug: "docs/nuxt" },
             { label: "Svelte", slug: "docs/svelte" },
+            { label: "HTML", slug: "docs/html" },
           ],
         },
         {
@@ -81,6 +82,11 @@ export default defineConfig({
             { label: "LightRays", slug: "docs/components/light-rays" },
             { label: "Plasma", slug: "docs/components/plasma" },
             { label: "BorderBeam", slug: "docs/components/border-beam" },
+            { label: "Clouds", slug: "docs/components/clouds" },
+            { label: "Waves", slug: "docs/components/waves" },
+            { label: "Fireflies", slug: "docs/components/fireflies" },
+            { label: "PageCurl", slug: "docs/components/page-curl" },
+            { label: "DissolveText", slug: "docs/components/dissolve-text" },
           ],
         },
         {
@@ -89,6 +95,7 @@ export default defineConfig({
             { label: "Accessibility", slug: "docs/guides/accessibility" },
             { label: "Performance", slug: "docs/guides/performance" },
             { label: "Server rendering", slug: "docs/guides/server-rendering" },
+            { label: "Colors and themes", slug: "docs/guides/theming" },
             { label: "Scroll", slug: "docs/guides/scroll" },
             { label: "Images and video", slug: "docs/guides/images" },
             { label: "Core API", slug: "docs/guides/core-api" },

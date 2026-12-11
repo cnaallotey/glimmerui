@@ -1,13 +1,14 @@
-import { Color, Texture } from "ogl";
+import { Texture } from "ogl";
+import { cssColor } from "./color";
 import { createImageEffect, type ImageEffectBaseOptions, type ImageEffectController } from "./imageEffect";
 import { coverChunk } from "./shaders";
 
 export interface AsciiImageOptions extends ImageEffectBaseOptions {
   /** Size of each character cell, in CSS pixels. Defaults to 10. */
   cell?: number;
-  /** Character color, as a hex value. */
+  /** Character color, as any CSS color. */
   color?: string;
-  /** Background color, as a hex value. */
+  /** Background color, as any CSS color. */
   background?: string;
   /** Color each character with the image's own color there, instead of `color`. */
   colored?: boolean;
@@ -95,8 +96,8 @@ export function createAsciiImage(container: HTMLElement, options: AsciiImageOpti
     }),
     uniforms: (r) => ({
       uCell: r.cell,
-      uInk: new Color(r.color),
-      uBg: new Color(r.background),
+      uInk: cssColor(r.color),
+      uBg: cssColor(r.background),
       uColored: r.colored ? 1 : 0,
       uRadius: r.radius,
     }),

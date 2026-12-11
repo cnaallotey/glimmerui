@@ -34,6 +34,13 @@ Shows an image through frosted glass: blurred, scattered a little by the glass's
     <FogImage src="/cabin.jpg" alt="A cabin in the snow at dusk" class="h-96" />
     ```
   </TabItem>
+  <TabItem label="HTML">
+    ```html
+    <script src="https://cdn.jsdelivr.net/npm/@glimmerui/elements@0.3"></script>
+
+    <gl-fog-image src="/cabin.jpg" alt="A cabin in the snow at dusk" style="height: 24rem"></gl-fog-image>
+    ```
+  </TabItem>
 </Tabs>
 
 ## Props
@@ -43,12 +50,12 @@ Shows an image through frosted glass: blurred, scattered a little by the glass's
 | `src` | `string` | required | Image or video URL. Must be same origin or served with CORS headers. See [Images and video](/docs/guides/images/). |
 | `alt` | `string` | required | Describes the image for screen readers. |
 | `frost` | `number` | `1` | How frosted the glass is, from 0 to 1. |
-| `tint` | `string` | `"#f4f4f6"` | Color of the fog, as a hex value. |
+| `tint` | `string` | `"#f4f4f6"` | Color of the fog. |
 | `radius` | `number` | `120` | Radius of the clear patch around the pointer, in CSS pixels. |
 | `video` | `boolean` | `false` | Set it when `src` is a video whose URL doesn't end in a video extension. See [Images and video](/docs/guides/images/#video). |
 | `paused` | `boolean` | `false` | Holds a video on its current frame. |
 
-The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/) and [Svelte](/docs/svelte/).
+Colors can be [any CSS color](/docs/guides/theming/), including a variable. The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/), [Svelte](/docs/svelte/) and [HTML](/docs/html/).
 
 ## Behavior
 

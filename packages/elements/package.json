@@ -1,0 +1,52 @@
+{
+  "name": "@glimmerui/elements",
+  "version": "0.2.0",
+  "description": "Glimmer UI WebGL effects as HTML tags, for any site",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cnaallotey/glimmerui.git",
+    "directory": "packages/elements"
+  },
+  "homepage": "https://github.com/cnaallotey/glimmerui#readme",
+  "bugs": {
+    "url": "https://github.com/cnaallotey/glimmerui/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/glimmer.min.js",
+  "jsdelivr": "./dist/glimmer.min.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./dist/glimmer.min.js": "./dist/glimmer.min.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": true,
+  "keywords": [
+    "web-components",
+    "custom-elements",
+    "html",
+    "webgl",
+    "shader",
+    "animation",
+    "ui"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@glimmerui/core": "workspace:*"
+  }
+}

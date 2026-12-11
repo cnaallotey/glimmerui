@@ -1,11 +1,11 @@
-import { Color } from "ogl";
+import { cssColor } from "./color";
 import { createImageEffect, type ImageEffectBaseOptions, type ImageEffectController } from "./imageEffect";
 import { coverChunk } from "./shaders";
 
 export interface DuotoneImageOptions extends ImageEffectBaseOptions {
-  /** Color for the image's shadows, as a hex value. */
+  /** Color for the image's shadows, as any CSS color. */
   dark?: string;
-  /** Color for the image's highlights, as a hex value. */
+  /** Color for the image's highlights, as any CSS color. */
   light?: string;
 }
 
@@ -47,7 +47,7 @@ export function createDuotoneImage(
   return createImageEffect(container, options, {
     fragment,
     resolve: (o) => ({ dark: o.dark ?? "#3b1d8f", light: o.light ?? "#f9b44c" }),
-    uniforms: (r) => ({ uDark: new Color(r.dark), uLight: new Color(r.light) }),
+    uniforms: (r) => ({ uDark: cssColor(r.dark), uLight: cssColor(r.light) }),
     hoverTransition: { duration: 0.9, ease: "easeInOut" },
   });
 }

@@ -40,17 +40,26 @@ A plume of smoke rises from the bottom of the element, widening and curling as i
     </InkSmoke>
     ```
   </TabItem>
+  <TabItem label="HTML">
+    ```html
+    <script src="https://cdn.jsdelivr.net/npm/@glimmerui/elements@0.3"></script>
+
+    <gl-ink-smoke color="#e9e8ee" background="#0e0d12" style="height: 24rem">
+      <h1>Incense &amp; Co.</h1>
+    </gl-ink-smoke>
+    ```
+  </TabItem>
 </Tabs>
 
 ## Props
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `color` | `string` | `"#e9e8ee"` | Smoke color, as a hex value. For ink in water, try a dark color on a light background. |
-| `background` | `string` | `"#0e0d12"` | Color behind the smoke, as a hex value. |
+| `color` | `string` | `"#e9e8ee"` | Smoke color. For ink in water, try a dark color on a light background. |
+| `background` | `string` | `"#0e0d12"` | Color behind the smoke. |
 | `speed` | `number` | `1` | How fast the smoke rises. `0` holds it still. |
 
-The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/) and [Svelte](/docs/svelte/).
+Colors can be [any CSS color](/docs/guides/theming/), including a variable. The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/), [Svelte](/docs/svelte/) and [HTML](/docs/html/).
 
 ## Behavior
 

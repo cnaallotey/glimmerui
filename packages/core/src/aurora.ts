@@ -1,12 +1,14 @@
-import { Color, Mesh, Program, Triangle } from "ogl";
+import { Mesh, Program, Triangle } from "ogl";
 import { motionValue } from "motion";
+import { recoverable } from "./recover";
+import { cssColor } from "./color";
 import { auroraFragment, gradientVertex } from "./shaders";
 import { animateTo, bindValue, createStage, disposeResources, supportsWebGL } from "./stage";
 
 export interface AuroraOptions {
-  /** Three hex colors, one for each curtain of light. */
+  /** Three CSS colors, one for each curtain of light. */
   colors?: [string, string, string];
-  /** Sky color behind the light, as a hex value. */
+  /** Sky color behind the light, as any CSS color. */
   background?: string;
   /** Time multiplier. 1 is the default speed. */
   speed?: number;
@@ -30,6 +32,13 @@ const DEFAULT_BACKGROUND = "#0b1026";
 export function createAurora(
   container: HTMLElement,
   options: AuroraOptions = {}
+): AuroraController {
+  return recoverable(options, (o) => buildAurora(container, o));
+}
+
+function buildAurora(
+  container: HTMLElement,
+  options: AuroraOptions
 ): AuroraController {
   let colors = options.colors ?? DEFAULT_COLORS;
   let background = options.background ?? DEFAULT_BACKGROUND;
@@ -88,12 +97,13 @@ export function createAurora(
       uRes: { value: [1, 1] },
       uPointer: { value: [0.5, 0.5] },
       uIntensity: { value: restIntensity },
-      uC1: { value: new Color(colors[0]) },
-      uC2: { value: new Color(colors[1]) },
-      uC3: { value: new Color(colors[2]) },
-      uBg: { value: new Color(background) },
+      uC1: { value: cssColor(colors[0]) },
+      uC2: { value: cssColor(colors[1]) },
+      uC3: { value: cssColor(colors[2]) },
+      uBg: { value: cssColor(background) },
     },
   });
+  stage.watchColors(program.uniforms);
   const geometry = new Triangle(gl);
   mesh = new Mesh(gl, { geometry, program });
 
@@ -119,10 +129,10 @@ export function createAurora(
     update(next) {
       colors = next.colors ?? DEFAULT_COLORS;
       background = next.background ?? DEFAULT_BACKGROUND;
-      program.uniforms.uC1.value = new Color(colors[0]);
-      program.uniforms.uC2.value = new Color(colors[1]);
-      program.uniforms.uC3.value = new Color(colors[2]);
-      program.uniforms.uBg.value = new Color(background);
+      program.uniforms.uC1.value = cssColor(colors[0]);
+      program.uniforms.uC2.value = cssColor(colors[1]);
+      program.uniforms.uC3.value = cssColor(colors[2]);
+      program.uniforms.uBg.value = cssColor(background);
       speed = next.speed ?? 1;
       const nextIntensity = next.intensity ?? 0;
       if (nextIntensity !== restIntensity) {

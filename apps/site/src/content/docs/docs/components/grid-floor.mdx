@@ -40,18 +40,27 @@ A glowing grid floor stretches to the horizon in perspective and rolls toward yo
     </GridFloor>
     ```
   </TabItem>
+  <TabItem label="HTML">
+    ```html
+    <script src="https://cdn.jsdelivr.net/npm/@glimmerui/elements@0.3"></script>
+
+    <gl-grid-floor color="#e0457b" glow="#f9b44c" style="height: 24rem">
+      <h1>Night drive</h1>
+    </gl-grid-floor>
+    ```
+  </TabItem>
 </Tabs>
 
 ## Props
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `color` | `string` | `"#e0457b"` | Grid line color, as a hex value. |
-| `glow` | `string` | `"#f9b44c"` | Color of the glow along the horizon, as a hex value. |
-| `background` | `string` | `"#0e0d12"` | Sky and floor color, as a hex value. |
+| `color` | `string` | `"#e0457b"` | Grid line color. |
+| `glow` | `string` | `"#f9b44c"` | Color of the glow along the horizon. |
+| `background` | `string` | `"#0e0d12"` | Sky and floor color. |
 | `speed` | `number` | `1` | How fast the grid rolls toward you. `0` holds it still. |
 
-The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/) and [Svelte](/docs/svelte/).
+Colors can be [any CSS color](/docs/guides/theming/), including a variable. The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/), [Svelte](/docs/svelte/) and [HTML](/docs/html/).
 
 ## Behavior
 

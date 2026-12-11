@@ -6,7 +6,7 @@ description: What Glimmer UI is and how its components work.
 import { LinkCard, CardGrid } from "@astrojs/starlight/components";
 import { ShaderGradientDemo } from "@/components/demos/ShaderGradientDemo";
 
-Glimmer UI is a set of 37 WebGL components for React, Vue, Nuxt and Svelte. Each one is a shader effect that reacts to the pointer, wrapped as an ordinary component you can drop into a page.
+Glimmer UI is a set of 42 WebGL components for React, Vue, Nuxt, Svelte and plain HTML. Each one is a shader effect that reacts to the pointer, wrapped as an ordinary component you can drop into a page.
 
 <ShaderGradientDemo client:visible />
 
@@ -49,21 +49,27 @@ Glimmer UI is a set of 37 WebGL components for React, Vue, Nuxt and Svelte. Each
 - **[LightRays](/docs/components/light-rays/)**: shafts of light that lean toward the pointer.
 - **[Plasma](/docs/components/plasma/)**: glowing strands of energy that bend toward the pointer.
 - **[BorderBeam](/docs/components/border-beam/)**: a card with a beam of light running around its border.
+- **[Clouds](/docs/components/clouds/)**: a sky of drifting clouds that part around the pointer.
+- **[Waves](/docs/components/waves/)**: layers of rolling waves that swell under the pointer.
+- **[Fireflies](/docs/components/fireflies/)**: points of light that wander, blink and gather around the pointer.
+- **[PageCurl](/docs/components/page-curl/)**: an image on a page whose corner curls up after the pointer.
+- **[DissolveText](/docs/components/dissolve-text/)**: text that dissolves into view through a glowing edge.
 
 ## How it works
 
-The effects live in `@glimmerui/core`, which has no framework code. It draws with [OGL](https://github.com/oframe/ogl), a small WebGL library, and smooths pointer input with [Motion](https://motion.dev). `@glimmerui/react`, `@glimmerui/vue` and `@glimmerui/svelte` are thin wrappers around it, so every framework gets identical effects.
+The effects live in `@glimmerui/core`, which has no framework code. It draws with [OGL](https://github.com/oframe/ogl), a small WebGL library, and smooths pointer input with [Motion](https://motion.dev). `@glimmerui/react`, `@glimmerui/vue`, `@glimmerui/svelte` and `@glimmerui/elements` are thin wrappers around it, so all of them get identical effects.
 
 Every effect on a page draws through **one shared WebGL context** and copies its result into a plain canvas inside its component. Browsers only allow about 16 WebGL contexts per page, so this is what lets a page hold any number of effects. It also keeps normal DOM stacking: text and children you put inside a component sit above the effect.
 
 Each component also:
 
-- falls back to plain CSS when WebGL is unavailable,
+- falls back to plain CSS when WebGL is unavailable, and starts again by itself if the browser drops it,
+- takes [your theme's colors](/docs/guides/theming/) and follows them,
 - stops drawing when it scrolls offscreen,
 - holds a still frame when the user prefers reduced motion,
 - applies prop changes to the running effect instead of rebuilding it.
 
 <CardGrid>
-  <LinkCard title="Install" href="/docs/installation/" description="Add Glimmer UI to a React, Vue, Nuxt or Svelte project." />
+  <LinkCard title="Install" href="/docs/installation/" description="Add Glimmer UI to your project." />
   <LinkCard title="Components" href="/docs/components/shader-gradient/" description="Live demos and every prop." />
 </CardGrid>

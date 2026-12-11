@@ -42,6 +42,15 @@ The particles draw on a transparent background, so set the element's own backgro
     </Particles>
     ```
   </TabItem>
+  <TabItem label="HTML">
+    ```html
+    <script src="https://cdn.jsdelivr.net/npm/@glimmerui/elements@0.3"></script>
+
+    <gl-particles count="3000" color="#8b8a94" style="background: #fafafa; height: 400px">
+      <h2>Join the waitlist</h2>
+    </gl-particles>
+    ```
+  </TabItem>
 </Tabs>
 
 ## Props
@@ -49,13 +58,13 @@ The particles draw on a transparent background, so set the element's own backgro
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | `count` | `number` | `2500` | Number of particles, from 1 to 20000. |
-| `color` | `string` | `"#8b8a94"` | Particle color, as a hex value. |
-| `accent` | `string` | `"#e0457b"` | Color particles take on near the pointer, as a hex value. |
+| `color` | `string` | `"#8b8a94"` | Particle color. |
+| `accent` | `string` | `"#e0457b"` | Color particles take on near the pointer. |
 | `size` | `number` | `2` | Average particle diameter, in CSS pixels. Each particle is between 0.6 and 1.4 times this. |
 | `radius` | `number` | `160` | How far the pointer's pull reaches, in CSS pixels. |
 | `speed` | `number` | `1` | How fast the particles drift. `0` holds them still. |
 
-The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/) and [Svelte](/docs/svelte/).
+Colors can be [any CSS color](/docs/guides/theming/), including a variable. The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/), [Svelte](/docs/svelte/) and [HTML](/docs/html/).
 
 ## Behavior
 

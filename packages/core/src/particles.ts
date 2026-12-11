@@ -1,14 +1,16 @@
-import { Color, Geometry, Mesh, Program } from "ogl";
+import { Geometry, Mesh, Program } from "ogl";
 import { motionValue } from "motion";
+import { recoverable } from "./recover";
+import { cssColor } from "./color";
 import { particleFragment, particleVertex } from "./shaders";
 import { animateTo, bindValue, createStage, disposeResources, supportsWebGL } from "./stage";
 
 export interface ParticlesOptions {
   /** Number of particles, from 1 to 20000. */
   count?: number;
-  /** Particle color, as a hex value. */
+  /** Particle color, as any CSS color. */
   color?: string;
-  /** Color particles take on near the pointer, as a hex value. */
+  /** Color particles take on near the pointer, as any CSS color. */
   accent?: string;
   /** Average particle diameter, in CSS pixels. */
   size?: number;
@@ -50,6 +52,13 @@ function seeds(count: number) {
 export function createParticles(
   container: HTMLElement,
   options: ParticlesOptions = {}
+): ParticlesController {
+  return recoverable(options, (o) => buildParticles(container, o));
+}
+
+function buildParticles(
+  container: HTMLElement,
+  options: ParticlesOptions
 ): ParticlesController {
   // CSS fallback: a sparse scatter of dots in the particle color.
   if (!supportsWebGL()) {
@@ -106,10 +115,11 @@ export function createParticles(
       uHover: { value: 0 },
       uSize: { value: o.size },
       uRadius: { value: o.radius },
-      uColor: { value: new Color(o.color) },
-      uAccent: { value: new Color(o.accent) },
+      uColor: { value: cssColor(o.color) },
+      uAccent: { value: cssColor(o.accent) },
     },
   });
+  stage.watchColors(program.uniforms);
   // Points overlap, so blend them, keeping the canvas alpha correct for the copy.
   program.setBlendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
@@ -141,8 +151,8 @@ export function createParticles(
       o = resolve(next);
       program.uniforms.uSize.value = o.size;
       program.uniforms.uRadius.value = o.radius;
-      program.uniforms.uColor.value = new Color(o.color);
-      program.uniforms.uAccent.value = new Color(o.accent);
+      program.uniforms.uColor.value = cssColor(o.color);
+      program.uniforms.uAccent.value = cssColor(o.accent);
       if (o.count !== builtCount) {
         disposeResources(gl, { geometry });
         geometry = makeGeometry(o.count);

@@ -1,13 +1,13 @@
-import { Color } from "ogl";
+import { cssColor } from "./color";
 import { createBackground, type BackgroundController } from "./background";
 import { noiseChunk } from "./shaders";
 
 export interface BorderBeamOptions {
-  /** Color at the head of the beam, as a hex value. */
+  /** Color at the head of the beam, as any CSS color. */
   color?: string;
-  /** Color the beam fades through behind its head, as a hex value. */
+  /** Color the beam fades through behind its head, as any CSS color. */
   tail?: string;
-  /** Card fill color, as a hex value. */
+  /** Card fill color, as any CSS color. */
   background?: string;
   /** Corner radius in CSS pixels. Match it with the element's own border-radius. */
   radius?: number;
@@ -162,9 +162,9 @@ export function createBorderBeam(
       speed: o.speed ?? 1,
     }),
     uniforms: (r) => ({
-      uColor: new Color(r.color),
-      uTail: new Color(r.tail),
-      uBg: new Color(r.background),
+      uColor: cssColor(r.color),
+      uTail: cssColor(r.tail),
+      uBg: cssColor(r.background),
       uRadius: r.radius,
       uBorder: r.border,
       // Beams that share the border never run into each other.

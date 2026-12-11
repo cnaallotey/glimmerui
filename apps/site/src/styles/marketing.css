@@ -420,6 +420,7 @@
 :root[data-stack="nuxt"] [data-for]:not([data-for~="nuxt"]),
 :root[data-stack="svelte"] [data-for]:not([data-for~="svelte"]),
 :root[data-stack="astro"] [data-for]:not([data-for~="astro"]),
+:root[data-stack="html"] [data-for]:not([data-for~="html"]),
 :root[data-stack="js"] [data-for]:not([data-for~="js"]) {
   display: none !important;
 }
@@ -445,8 +446,8 @@
 }
 .mk-stack-options {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  max-width: 50rem;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  max-width: 54rem;
   overflow: hidden;
   border: 1px solid var(--gl-line);
   border-radius: 10px;
@@ -934,12 +935,16 @@
     display: none;
   }
   .mk-stack-options {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-  .mk-stack-option:nth-child(3n) {
+  .mk-stack-option {
+    padding-inline: 0.25rem;
+    font-size: 0.8rem;
+  }
+  .mk-stack-option:nth-child(4n) {
     border-right: 0;
   }
-  .mk-stack-option:nth-child(-n + 6) {
+  .mk-stack-option:nth-child(-n + 4) {
     border-bottom: 1px solid var(--gl-line);
   }
   .mk-cells--4 {
@@ -959,4 +964,7 @@
   bottom: 2.25rem;
   left: 50%;
   translate: -50% 0;
+}
+.mk-demo-text--light {
+  color: #f4f4f6;
 }

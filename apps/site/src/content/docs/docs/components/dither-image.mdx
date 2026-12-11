@@ -34,6 +34,13 @@ Draws an image in just two colors, like an early computer screen: every dot is i
     <DitherImage src="/office.jpg" alt="Our first office, 1987" pixel={2} class="h-96" />
     ```
   </TabItem>
+  <TabItem label="HTML">
+    ```html
+    <script src="https://cdn.jsdelivr.net/npm/@glimmerui/elements@0.3"></script>
+
+    <gl-dither-image src="/office.jpg" alt="Our first office, 1987" pixel="2" style="height: 24rem"></gl-dither-image>
+    ```
+  </TabItem>
 </Tabs>
 
 ## Props
@@ -43,13 +50,13 @@ Draws an image in just two colors, like an early computer screen: every dot is i
 | `src` | `string` | required | Image or video URL. Must be same origin or served with CORS headers. See [Images and video](/docs/guides/images/). |
 | `alt` | `string` | required | Describes the image for screen readers. |
 | `pixel` | `number` | `2` | Size of each dither dot, in CSS pixels. |
-| `ink` | `string` | `"#0e0d12"` | Dark color, as a hex value. |
-| `paper` | `string` | `"#fafafa"` | Light color, as a hex value. |
+| `ink` | `string` | `"#0e0d12"` | Dark color. |
+| `paper` | `string` | `"#fafafa"` | Light color. |
 | `radius` | `number` | `140` | Radius of the full-color area around the pointer, in CSS pixels. |
 | `video` | `boolean` | `false` | Set it when `src` is a video whose URL doesn't end in a video extension. See [Images and video](/docs/guides/images/#video). |
 | `paused` | `boolean` | `false` | Holds a video on its current frame. |
 
-The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/) and [Svelte](/docs/svelte/).
+Colors can be [any CSS color](/docs/guides/theming/), including a variable. The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/), [Svelte](/docs/svelte/) and [HTML](/docs/html/).
 
 ## Behavior
 

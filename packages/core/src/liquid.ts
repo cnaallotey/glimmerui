@@ -1,14 +1,16 @@
-import { Color, Mesh, Program, Triangle } from "ogl";
+import { Mesh, Program, Triangle } from "ogl";
 import { motionValue } from "motion";
+import { recoverable } from "./recover";
+import { cssColor } from "./color";
 import { gradientVertex, liquidMetalFragment } from "./shaders";
 import { animateTo, bindValue, createStage, disposeResources, supportsWebGL } from "./stage";
 
 export interface LiquidMetalOptions {
   /** Number of blobs, from 1 to 12. */
   count?: number;
-  /** Color the chrome is tinted with, as a hex value. White gives plain chrome. */
+  /** Color the chrome is tinted with, as any CSS color. White gives plain chrome. */
   tint?: string;
-  /** Color behind the blobs, as a hex value. */
+  /** Color behind the blobs, as any CSS color. */
   background?: string;
   /** Time multiplier. 1 is the default speed. */
   speed?: number;
@@ -38,6 +40,13 @@ function resolve(o: LiquidMetalOptions) {
 export function createLiquidMetal(
   container: HTMLElement,
   options: LiquidMetalOptions = {}
+): LiquidMetalController {
+  return recoverable(options, (o) => buildLiquidMetal(container, o));
+}
+
+function buildLiquidMetal(
+  container: HTMLElement,
+  options: LiquidMetalOptions
 ): LiquidMetalController {
   // CSS fallback: soft gray highlights over the background color.
   if (!supportsWebGL()) {
@@ -89,10 +98,11 @@ export function createLiquidMetal(
       uPointer: { value: [0.5, 0.5] },
       uHover: { value: 0 },
       uCount: { value: o.count },
-      uTint: { value: new Color(o.tint) },
-      uBg: { value: new Color(o.background) },
+      uTint: { value: cssColor(o.tint) },
+      uBg: { value: cssColor(o.background) },
     },
   });
+  stage.watchColors(program.uniforms);
   const geometry = new Triangle(gl);
   mesh = new Mesh(gl, { geometry, program });
 
@@ -118,8 +128,8 @@ export function createLiquidMetal(
     update(next) {
       o = resolve(next);
       program.uniforms.uCount.value = o.count;
-      program.uniforms.uTint.value = new Color(o.tint);
-      program.uniforms.uBg.value = new Color(o.background);
+      program.uniforms.uTint.value = cssColor(o.tint);
+      program.uniforms.uBg.value = cssColor(o.background);
       stage.invalidate();
     },
     destroy() {

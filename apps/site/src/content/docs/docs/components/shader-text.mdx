@@ -42,6 +42,13 @@ Fills text with three colors flowing through each other, with a highlight that f
     </h1>
     ```
   </TabItem>
+  <TabItem label="HTML">
+    ```html
+    <script src="https://cdn.jsdelivr.net/npm/@glimmerui/elements@0.3"></script>
+
+    <h1><gl-shader-text>Ship faster</gl-shader-text></h1>
+    ```
+  </TabItem>
 </Tabs>
 
 ## Props
@@ -49,10 +56,10 @@ Fills text with three colors flowing through each other, with a highlight that f
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | `text` | `string` | required | The text. Use `\n` for line breaks; lines don't wrap on their own. |
-| `colors` | `[string, string, string]` | `["#3b1d8f", "#e0457b", "#f9b44c"]` | Three hex colors that flow through the letters. |
+| `colors` | `[string, string, string]` | `["#3b1d8f", "#e0457b", "#f9b44c"]` | Three colors that flow through the letters. |
 | `speed` | `number` | `1` | How fast the colors flow. `0` holds them still. |
 
-The component also takes any `span` attribute. See [React](/docs/react/), [Vue](/docs/vue/) and [Svelte](/docs/svelte/).
+Colors can be [any CSS color](/docs/guides/theming/), including a variable. The component also takes any `span` attribute. See [React](/docs/react/), [Vue](/docs/vue/), [Svelte](/docs/svelte/) and [HTML](/docs/html/).
 
 ## Behavior
 

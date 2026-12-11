@@ -1,0 +1,70 @@
+---
+title: Colors and themes
+description: Use CSS colors and variables in effects, and follow light and dark themes.
+---
+
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+
+Every color prop takes any CSS color: a hex value, a name, `rgb()`, `oklch()`, `color-mix()`, `currentColor` or a variable.
+
+```tsx
+<Aurora background="var(--night)" colors={["var(--mint)", "oklch(0.8 0.2 130)", "rebeccapurple"]} />
+```
+
+## Follow your theme
+
+Give an effect your theme's variables, and it changes when they do. There's nothing to connect: a class on the page, a theme switch, the system's dark mode and an edited stylesheet all work.
+
+```css
+:root {
+  --card: #ffffff;
+  --glow: #3b1d8f;
+}
+.dark {
+  --card: #16151c;
+  --glow: #b9a5ff;
+}
+```
+
+<Tabs syncKey="framework">
+  <TabItem label="React">
+    ```tsx
+    <SpotlightCard background="var(--card)" color="var(--glow)" />
+    ```
+  </TabItem>
+  <TabItem label="Vue">
+    ```vue
+    <SpotlightCard background="var(--card)" color="var(--glow)" />
+    ```
+  </TabItem>
+  <TabItem label="Svelte">
+    ```svelte
+    <SpotlightCard background="var(--card)" color="var(--glow)" />
+    ```
+  </TabItem>
+  <TabItem label="HTML">
+    ```html
+    <gl-spotlight-card background="var(--card)" color="var(--glow)"></gl-spotlight-card>
+    ```
+  </TabItem>
+</Tabs>
+
+Variables are read where the component is, so a section with its own theme gets its own colors.
+
+To follow the system without variables, use `light-dark()`. It needs `color-scheme: light dark` on the page.
+
+```tsx
+<DotGrid color="light-dark(#8f8bab, #4b4860)" />
+```
+
+## Good to know
+
+- Effects switch to the new color at once, rather than fading to it.
+- Transparency is ignored: `rgb(0 0 0 / 50%)` is black. To let the page show through, use an effect that has no background of its own, such as `DotGrid`, `Particles` or `ContourLines`.
+- Colors outside sRGB, such as vivid `oklch()` values, are brought to the nearest one inside it.
+- A value that isn't a color shows as black, with a warning in the console.
+- Without WebGL, the CSS fallbacks use the same colors.
+
+## In your own effects
+
+In a `createBackground` or `createImageEffect` spec, wrap a color with `cssColor` and the shader gets a `vec3` that follows the theme. See [Core API](/docs/guides/core-api/#your-own-backgrounds).

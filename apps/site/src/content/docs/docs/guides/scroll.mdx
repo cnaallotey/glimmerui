@@ -7,7 +7,7 @@ import { Tabs, TabItem } from "@astrojs/starlight/components";
 
 ## With a prop
 
-`ImageReveal` and `ImageTransition` take `scroll`. They play as they scroll through the screen: nothing happens until the element is well into view, and they finish before it starts to leave. Scrolling back plays them backwards.
+`ImageReveal`, `ImageTransition` and `DissolveText` take `scroll`. They play as they scroll through the screen: nothing happens until the element is well into view, and they finish before it starts to leave. Scrolling back plays them backwards.
 
 ```tsx
 <ImageReveal scroll src="/before.jpg" revealSrc="/after.jpg" alt="The room before and after" />
@@ -17,7 +17,7 @@ import { Tabs, TabItem } from "@astrojs/starlight/components";
 
 ## With your own progress
 
-For anything else, measure the progress and pass it to a prop. `progress` on `ImageReveal` and `ImageTransition` is made for this, and so is any number: an intensity, a radius, a speed.
+For anything else, measure the progress and pass it to a prop. `progress` on those three is made for this, and so is any number: an intensity, a radius, a speed.
 
 This pins an image to the screen while a tall section scrolls past it:
 

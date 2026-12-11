@@ -1,11 +1,11 @@
-import { Color } from "ogl";
+import { cssColor } from "./color";
 import { createBackground, type BackgroundController } from "./background";
 import { noiseChunk } from "./shaders";
 
 export interface ContourLinesOptions {
-  /** Line color, as a hex value. */
+  /** Line color, as any CSS color. */
   color?: string;
-  /** Color lines take on near the pointer, as a hex value. */
+  /** Color lines take on near the pointer, as any CSS color. */
   accent?: string;
   /** Roughly how many lines cross the element from top to bottom. */
   density?: number;
@@ -95,8 +95,8 @@ export function createContourLines(
       speed: o.speed ?? 1,
     }),
     uniforms: (r) => ({
-      uColor: new Color(r.color),
-      uAccent: new Color(r.accent),
+      uColor: cssColor(r.color),
+      uAccent: cssColor(r.accent),
       uDensity: r.density,
       uWidth: r.width,
     }),

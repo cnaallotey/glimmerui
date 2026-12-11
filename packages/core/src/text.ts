@@ -1,12 +1,15 @@
-import { Color, Mesh, Program, Texture, Triangle } from "ogl";
+import { Mesh, Program, Texture, Triangle } from "ogl";
 import { motionValue } from "motion";
+import { recoverable } from "./recover";
+import { cssColor } from "./color";
 import { gradientVertex, noiseChunk } from "./shaders";
+import { createTextMask } from "./textMask";
 import { animateTo, bindValue, createStage, disposeResources, supportsWebGL } from "./stage";
 
 export interface ShaderTextOptions {
   /** The text to draw. Use "\n" for line breaks; lines don't wrap. */
   text: string;
-  /** Three hex colors that flow through the letters. */
+  /** Three CSS colors that flow through the letters. */
   colors?: [string, string, string];
   /** Time multiplier. 1 is the default speed. */
   speed?: number;
@@ -67,8 +70,15 @@ export function createShaderText(
   options: ShaderTextOptions,
   textElement?: HTMLElement
 ): ShaderTextController {
+  return recoverable(options, (o) => buildShaderText(container, o, textElement));
+}
+
+function buildShaderText(
+  container: HTMLElement,
+  options: ShaderTextOptions,
+  textElement?: HTMLElement
+): ShaderTextController {
   let current = options;
-  const fontSource = textElement ?? container;
 
   // Fallback: show the real text with a CSS gradient clipped to the letters.
   if (!supportsWebGL()) {
@@ -102,50 +112,10 @@ export function createShaderText(
   let size = { w: 1, h: 1, scale: 1 };
   let phase = 0;
   let last: number | undefined;
-  const maskCanvas = document.createElement("canvas");
 
-  // Redraws the letter mask to match the text's current font and position.
+  const mask = createTextMask(container, textElement);
   const drawMask = () => {
-    const { w, h, scale } = size;
-    maskCanvas.width = Math.max(1, Math.round(w * scale));
-    maskCanvas.height = Math.max(1, Math.round(h * scale));
-    const ctx = maskCanvas.getContext("2d")!;
-    ctx.setTransform(scale, 0, 0, scale, 0, 0);
-    ctx.fillStyle = "#000";
-    ctx.fillRect(0, 0, w, h);
-
-    const style = getComputedStyle(fontSource);
-    const fontSize = parseFloat(style.fontSize) || 16;
-    ctx.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-    // Place the baseline the way CSS does: the font's ascent plus descent is
-    // centered in each line, with the leftover line height split above and below.
-    const metrics = ctx.measureText("Mg");
-    const ascent = metrics.fontBoundingBoxAscent ?? fontSize * 0.8;
-    const descent = metrics.fontBoundingBoxDescent ?? fontSize * 0.2;
-    const lineHeight = style.lineHeight === "normal" ? ascent + descent : parseFloat(style.lineHeight) || fontSize * 1.2;
-    const baseline = (lineHeight - (ascent + descent)) / 2 + ascent;
-    if ("letterSpacing" in ctx) {
-      (ctx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = style.letterSpacing === "normal" ? "0px" : style.letterSpacing;
-    }
-    ctx.fillStyle = "#fff";
-    ctx.textBaseline = "alphabetic";
-
-    let originX = 0;
-    let firstBaseline = baseline;
-    if (textElement) {
-      const box = container.getBoundingClientRect();
-      originX = textElement.getBoundingClientRect().left - box.left;
-      // Measure the real first baseline: a zero-height inline block sits on it.
-      const marker = document.createElement("span");
-      marker.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
-      textElement.insertBefore(marker, textElement.firstChild);
-      firstBaseline = marker.getBoundingClientRect().top - box.top;
-      marker.remove();
-    }
-    current.text.split("\n").forEach((line, i) => {
-      ctx.fillText(line, originX, firstBaseline + i * lineHeight);
-    });
-    texture.image = maskCanvas;
+    texture.image = mask.draw(current.text, size);
     texture.needsUpdate = true;
   };
 
@@ -175,11 +145,12 @@ export function createShaderText(
       uRes: { value: [1, 1] },
       uPointer: { value: [0.5, 0.5] },
       uHover: { value: 0 },
-      uC1: { value: new Color(colors(options)[0]) },
-      uC2: { value: new Color(colors(options)[1]) },
-      uC3: { value: new Color(colors(options)[2]) },
+      uC1: { value: cssColor(colors(options)[0]) },
+      uC2: { value: cssColor(colors(options)[1]) },
+      uC3: { value: cssColor(colors(options)[2]) },
     },
   });
+  stage.watchColors(program.uniforms);
   const geometry = new Triangle(gl);
   mesh = new Mesh(gl, { geometry, program });
 
@@ -213,9 +184,9 @@ export function createShaderText(
       const textChanged = next.text !== current.text;
       current = next;
       const c = colors(next);
-      program.uniforms.uC1.value = new Color(c[0]);
-      program.uniforms.uC2.value = new Color(c[1]);
-      program.uniforms.uC3.value = new Color(c[2]);
+      program.uniforms.uC1.value = cssColor(c[0]);
+      program.uniforms.uC2.value = cssColor(c[1]);
+      program.uniforms.uC3.value = cssColor(c[2]);
       if (textChanged) drawMask();
       stage.invalidate();
     },

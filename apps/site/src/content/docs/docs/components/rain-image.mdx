@@ -46,6 +46,17 @@ The image seen through a wet, steamed-up window. Beads swell and dry up, drops s
     />
     ```
   </TabItem>
+  <TabItem label="HTML">
+    ```html
+    <script src="https://cdn.jsdelivr.net/npm/@glimmerui/elements@0.3"></script>
+
+    <gl-rain-image
+      src="/city.jpg"
+      alt="The city at night from the 14th floor"
+      style="height: 24rem"
+    ></gl-rain-image>
+    ```
+  </TabItem>
 </Tabs>
 
 ## Props
@@ -57,12 +68,12 @@ The image seen through a wet, steamed-up window. Beads swell and dry up, drops s
 | `amount` | `number` | `0.6` | How heavy the rain is, from 0 to 1. |
 | `speed` | `number` | `1` | How fast drops fall. `0` holds them still. |
 | `fog` | `number` | `0.7` | How steamed up the glass is, from 0 to 1. |
-| `tint` | `string` | `"#aeb6c2"` | Color of the fog, as a hex value. |
+| `tint` | `string` | `"#aeb6c2"` | Color of the fog. |
 | `radius` | `number` | `130` | Radius of the dry area around the pointer, in CSS pixels. |
 | `video` | `boolean` | `false` | Set it when `src` is a video whose URL doesn't end in a video extension. See [Images and video](/docs/guides/images/#video). |
 | `paused` | `boolean` | `false` | Holds a video on its current frame. |
 
-The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/) and [Svelte](/docs/svelte/).
+Colors can be [any CSS color](/docs/guides/theming/), including a variable. The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/), [Svelte](/docs/svelte/) and [HTML](/docs/html/).
 
 ## Behavior
 

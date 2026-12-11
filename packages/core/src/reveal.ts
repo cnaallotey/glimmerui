@@ -1,5 +1,6 @@
 import { Mesh, Program, Triangle } from "ogl";
 import { motionValue } from "motion";
+import { recoverable } from "./recover";
 import { createMediaFallback, createMediaTexture, type MediaOptions, type MediaTexture } from "./media";
 import { playProgress, trackScroll } from "./scroll";
 import { gradientVertex, revealFragment } from "./shaders";
@@ -33,6 +34,13 @@ export interface ImageRevealController {
 }
 
 export function createImageReveal(
+  container: HTMLElement,
+  options: ImageRevealOptions
+): ImageRevealController {
+  return recoverable(options, (o) => buildImageReveal(container, o));
+}
+
+function buildImageReveal(
   container: HTMLElement,
   options: ImageRevealOptions
 ): ImageRevealController {

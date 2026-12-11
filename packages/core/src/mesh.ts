@@ -1,9 +1,9 @@
-import { Color } from "ogl";
+import { cssColor } from "./color";
 import { createBackground, type BackgroundController } from "./background";
 import { noiseChunk } from "./shaders";
 
 export interface MeshGradientOptions {
-  /** Four hex colors, each anchored to a slowly wandering point. */
+  /** Four CSS colors, each anchored to a slowly wandering point. */
   colors?: [string, string, string, string];
   /** Film grain strength, from 0 to 1. */
   grain?: number;
@@ -67,10 +67,10 @@ export function createMeshGradient(
       speed: o.speed ?? 1,
     }),
     uniforms: (r) => ({
-      uC1: new Color(r.colors[0]),
-      uC2: new Color(r.colors[1]),
-      uC3: new Color(r.colors[2]),
-      uC4: new Color(r.colors[3]),
+      uC1: cssColor(r.colors[0]),
+      uC2: cssColor(r.colors[1]),
+      uC3: cssColor(r.colors[2]),
+      uC4: cssColor(r.colors[3]),
       uGrain: r.grain,
     }),
     fallback: (r) =>

@@ -4,11 +4,14 @@
     Aurora,
     BorderBeam,
     Caustics,
+    Clouds,
     ContourLines,
     CursorTrail,
+    DissolveText,
     DitherImage,
     DotGrid,
     DuotoneImage,
+    Fireflies,
     FogImage,
     GlitchImage,
     GridFloor,
@@ -23,6 +26,7 @@
     LightRays,
     LiquidMetal,
     MeshGradient,
+    PageCurl,
     Particles,
     PixelImage,
     Plasma,
@@ -37,6 +41,7 @@
     Starfield,
     TiltCard,
     Voronoi,
+    Waves,
     scrollProgress,
   } from "@glimmerui/svelte";
 
@@ -104,6 +109,11 @@
 <ImageTransition class="card" images={slides} scroll effect="ripple" />
 <ImageReveal class="card" src="/demo.png" revealSrc="/demo-alt.png" scroll alt="Reveals on scroll" />
 <HalftoneImage class="card" src="/demo-video.mp4" alt="Halftone video" />
+<Clouds class="card"><h1>Clouds</h1></Clouds>
+<Waves class="card"><h1>Waves</h1></Waves>
+<Fireflies class="card"><h1>Fireflies</h1></Fireflies>
+<PageCurl class="card" src="/demo-spheres.png" underSrc="/demo-alt.png" alt="Spheres on a page that curls" />
+<div class="card" style="background: #0e0d12"><h1><DissolveText text="DissolveText" /></h1></div>
 <section use:scrollProgress={{ range: "within", onprogress: (p) => (progress = p) }} style="height: 300vh">
   <ImageTransition
     class="card"

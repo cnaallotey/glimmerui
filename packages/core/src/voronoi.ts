@@ -1,11 +1,11 @@
-import { Color } from "ogl";
+import { cssColor } from "./color";
 import { createBackground, type BackgroundController } from "./background";
 import { noiseChunk } from "./shaders";
 
 export interface VoronoiOptions {
-  /** Three hex colors the cells are tinted from. */
+  /** Three CSS colors the cells are tinted from. */
   colors?: [string, string, string];
-  /** Color of the lines between cells, as a hex value. */
+  /** Color of the lines between cells, as any CSS color. */
   line?: string;
   /** Roughly how many cells fit across the element's height. */
   scale?: number;
@@ -87,10 +87,10 @@ export function createVoronoi(container: HTMLElement, options: VoronoiOptions = 
       speed: o.speed ?? 1,
     }),
     uniforms: (r) => ({
-      uC1: new Color(r.colors[0]),
-      uC2: new Color(r.colors[1]),
-      uC3: new Color(r.colors[2]),
-      uLine: new Color(r.line),
+      uC1: cssColor(r.colors[0]),
+      uC2: cssColor(r.colors[1]),
+      uC3: cssColor(r.colors[2]),
+      uLine: cssColor(r.line),
       uScale: r.scale,
     }),
     fallback: (r) =>

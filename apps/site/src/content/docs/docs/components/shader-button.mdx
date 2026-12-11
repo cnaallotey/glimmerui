@@ -34,16 +34,25 @@ A real `<button>` filled with three colors flowing through each other. Hovering,
     <ShaderButton onclick={() => startTrial()}>Start free trial</ShaderButton>
     ```
   </TabItem>
+  <TabItem label="HTML">
+    ```html
+    <script src="https://cdn.jsdelivr.net/npm/@glimmerui/elements@0.3"></script>
+
+    <gl-shader-button>
+      <button>Start free trial</button>
+    </gl-shader-button>
+    ```
+  </TabItem>
 </Tabs>
 
 ## Props
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `colors` | `[string, string, string]` | `["#3b1d8f", "#e0457b", "#f9b44c"]` | Three hex colors that flow through the button. |
+| `colors` | `[string, string, string]` | `["#3b1d8f", "#e0457b", "#f9b44c"]` | Three colors that flow through the button. |
 | `speed` | `number` | `1` | How fast the colors flow. Hover and focus speed it up. |
 
-It also takes every `<button>` attribute, such as `onClick`, `type`, `disabled` and `aria-*`. It defaults to `type="button"`, so it won't submit a form unless you set `type="submit"`.
+Colors can be [any CSS color](/docs/guides/theming/), including a variable. It also takes every `<button>` attribute, such as `onClick`, `type`, `disabled` and `aria-*`. It defaults to `type="button"`, so it won't submit a form unless you set `type="submit"`.
 
 ## Styling
 

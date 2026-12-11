@@ -34,6 +34,13 @@ Folds an image into mirrored wedges around the center, like a kaleidoscope, turn
     <KaleidoscopeImage src="/flowers.jpg" alt="A kaleidoscope of spring flowers" segments={8} class="h-96" />
     ```
   </TabItem>
+  <TabItem label="HTML">
+    ```html
+    <script src="https://cdn.jsdelivr.net/npm/@glimmerui/elements@0.3"></script>
+
+    <gl-kaleidoscope-image src="/flowers.jpg" alt="A kaleidoscope of spring flowers" segments="8" style="height: 24rem"></gl-kaleidoscope-image>
+    ```
+  </TabItem>
 </Tabs>
 
 ## Props
@@ -47,7 +54,7 @@ Folds an image into mirrored wedges around the center, like a kaleidoscope, turn
 | `video` | `boolean` | `false` | Set it when `src` is a video whose URL doesn't end in a video extension. See [Images and video](/docs/guides/images/#video). |
 | `paused` | `boolean` | `false` | Holds a video on its current frame. |
 
-The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/) and [Svelte](/docs/svelte/).
+The component also takes any `div` attribute. See [React](/docs/react/), [Vue](/docs/vue/), [Svelte](/docs/svelte/) and [HTML](/docs/html/).
 
 ## Behavior
 
